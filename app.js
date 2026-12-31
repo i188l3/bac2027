@@ -1325,3 +1325,75 @@ const BAC_21_WEEKS = [
 
   editBtn.parentNode.insertBefore(logoutBtn, editBtn.nextSibling);
 })();
+// ================= جدول تقدم الأعضاء في الصفحة الرئيسية =================
+(function addHomeProgressTable() {
+  const homeView = document.getElementById("homeView");
+  if (!homeView || document.getElementById("homeMembersCard")) return;
+
+  const card = document.createElement("div");
+  card.id = "homeMembersCard";
+  card.style.cssText = "margin-top: 20px; padding: 18px; border-radius: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);";
+  card.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <h3 style="margin:0; font-size:16px; color:#fff;">🏆 ترتيب وتقدم الأعضاء في البرنامج</h3>
+      <span id="homeTotalMembersBadge" style="font-size:12px; color:#94a3b8;">تحديث مباشر</span>
+    </div>
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; text-align:right; font-size:13px;">
+        <thead>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.1); color:#94a3b8;">
+            <th style="padding:10px 8px;">#</th>
+            <th style="padding:10px 8px;">الطالب</th>
+            <th style="padding:10px 8px;">المهام المنجزة</th>
+            <th style="padding:10px 8px;">الساعات</th>
+            <th style="padding:10px 8px;">نسبة التقدم</th>
+          </tr>
+        </thead>
+        <tbody id="homeMembersTableBody"></tbody>
+      </table>
+    </div>
+  `;
+  homeView.appendChild(card);
+
+  window.renderHomeMembersTable = function () {
+    const tbody = document.getElementById("homeMembersTableBody");
+    const badge = document.getElementById("homeTotalMembersBadge");
+    if (!tbody || typeof state === "undefined" || typeof calcMemberStats !== "function") return;
+
+    const list = (state.members || [])
+      .map(name => ({ name, ...calcMemberStats(name) }))
+      .sort((a, b) => b.pct - a.pct || b.hours - a.hours);
+
+    if (badge) badge.textContent = `${list.length} أعضاء`;
+
+    tbody.innerHTML = list.map((m, i) => {
+      const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : (i + 1);
+      const isMe = m.name === state.activeMember;
+      return `
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.05); background:${isMe ? "rgba(59,130,246,0.12)" : "transparent"};">
+          <td style="padding:10px 8px; font-weight:bold;">${medal}</td>
+          <td style="padding:10px 8px; color:#fff; font-weight:${isMe ? "bold" : "normal"};">${m.name} ${isMe ? "(أنت)" : ""}</td>
+          <td style="padding:10px 8px; color:#cbd5e1;">${m.doneTasks} / ${m.totalTasks}</td>
+          <td style="padding:10px 8px; color:#38bdf8;">${m.hours} س</td>
+          <td style="padding:10px 8px; min-width:120px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div style="flex:1; height:7px; background:rgba(255,255,255,0.1); border-radius:99px; overflow:hidden;">
+                <div style="width:${m.pct}%; height:100%; background:#22c55e;"></div>
+              </div>
+              <span style="font-size:12px; color:#4ade80; font-weight:bold;">${m.pct}%</span>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join("");
+  };
+
+  if (typeof renderLeaderboard === "function") {
+    const origLB = renderLeaderboard;
+    renderLeaderboard = function () {
+      origLB();
+      window.renderHomeMembersTable();
+    };
+  }
+  window.renderHomeMembersTable();
+})();
