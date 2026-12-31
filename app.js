@@ -1397,3 +1397,66 @@ const BAC_21_WEEKS = [  ["الأسبوع 1: استرجاع مكثف للفصل �
   }
   window.renderHomeMembersTable();
 })();
+// ================= بطاقة جدول توقيت معتز مع التنبيه للأعضاء =================
+(function addMoatazDailyTimetable() {
+  const homeView = document.getElementById("homeView");
+  if (!homeView || document.getElementById("moatazTimetableCard")) return;
+
+  const card = document.createElement("div");
+  card.id = "moatazTimetableCard";
+  card.style.cssText = "margin-top: 20px; padding: 18px; border-radius: 16px; background: rgba(59,130,246,0.06); border: 1px solid rgba(59,130,246,0.25);";
+  card.innerHTML = `
+    <div style="margin-bottom: 14px; padding: 10px 14px; border-radius: 12px; background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.3); color: #fde68a; font-size: 13.5px; font-weight: bold; text-align: center;">
+      ⚠️ اسمحولي بصح هادي تاع معتز برك، كل واحد يدير تاعو 😅
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+      <h3 style="margin:0; font-size:16px; color:#fff;">⏰ جدول توقيتي اليومي (الليسي + الليكور + 6 سا منصة)</h3>
+      <span style="font-size:11px; padding:3px 10px; border-radius:99px; background:rgba(59,130,246,0.2); color:#93c5fd;">معتز عمي</span>
+    </div>
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; text-align:right; font-size:12.5px; line-height:1.6;">
+        <thead>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.12); color:#93c5fd;">
+            <th style="padding:10px 8px;">الفترة</th>
+            <th style="padding:10px 8px;">أيام الليسي (الأحد – الخميس)</th>
+            <th style="padding:10px 8px;">يوم الجمعة (مع الليكور)</th>
+            <th style="padding:10px 8px;">يوم السبت (عطلة)</th>
+          </tr>
+        </thead>
+        <tbody style="color:#e2e8f0;">
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+            <td style="padding:10px 8px; font-weight:bold; color:#38bdf8;">الصباح</td>
+            <td style="padding:10px 8px;"><b>06:00–07:00</b>: مادة ثانوية (1 سا)</td>
+            <td style="padding:10px 8px;"><b>08:00–09:30</b>: أساسية (1.5 سا)<br><b>09:30–10:30</b>: ثانوية (1 سا)</td>
+            <td style="padding:10px 8px;"><b>08:30–11:45</b>: أساسية (3 سا)<br><span style="color:#94a3b8;font-size:11px;">(تتخللها 15 د راحة)</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.02);">
+            <td style="padding:10px 8px; font-weight:bold; color:#fbbf24;">الالتزامات</td>
+            <td style="padding:10px 8px;"><b>08:00–16:00</b>: الدراسة في الليسي</td>
+            <td style="padding:10px 8px;"><b>11:00–13:00</b>: ليكور رياضيات<br><b>14:00–16:00</b>: ليكور علوم وفيزياء</td>
+            <td style="padding:10px 8px; color:#4ade80;">متفرغ بالكامل للمنصة</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+            <td style="padding:10px 8px; font-weight:bold; color:#a78bfa;">الراحة</td>
+            <td style="padding:10px 8px;"><b>16:00–17:30</b>: غداء وقيلولة (1.5 سا)</td>
+            <td style="padding:10px 8px;"><b>13:00–14:00</b>: جمعة وغداء<br><b>16:00–17:30</b>: راحة (1.5 سا)</td>
+            <td style="padding:10px 8px;"><b>11:45–14:00</b>: غداء وراحة (2.25 سا)</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.02);">
+            <td style="padding:10px 8px; font-weight:bold; color:#4ade80;">المساء</td>
+            <td style="padding:10px 8px;"><b>17:30–19:00</b>: أساسية (1.5 سا)<br><b>19:45–22:15</b>: أساسية (2.5 سا)<br><b>22:15–23:00</b>: ثانوية (1 سا)</td>
+            <td style="padding:10px 8px;"><b>17:30–19:00</b>: أساسية (1.5 سا)<br><b>20:00–21:00</b>: أساسية (1 سا)<br><b>21:00–22:00</b>: ثانوية (1 سا)</td>
+            <td style="padding:10px 8px;"><b>14:00–15:00</b>: أساسية (1 سا)<br><b>15:30–17:30</b>: ثانوية (2 سا)<br><b>17:30–23:00</b>: مساء حر للراحة</td>
+          </tr>
+          <tr>
+            <td style="padding:10px 8px; font-weight:bold; color:#f472b6;">النوم</td>
+            <td style="padding:10px 8px;"><b>23:00–05:30</b> (6.5 ساعات)</td>
+            <td style="padding:10px 8px;"><b>22:00–07:30</b> (9.5 ساعات)</td>
+            <td style="padding:10px 8px;"><b>23:00–05:30</b> (6.5 ساعات)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+  homeView.appendChild(card);
+})();
