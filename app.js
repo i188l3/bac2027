@@ -1281,7 +1281,7 @@ if (scrollBottomBtn) {
     });
   });
 })();
-;(function addUserSwitchAccountBtn() {
+(function addUserSwitchAccountBtn() {
   const ADMIN_EMAIL = "fatehammi61@gmail.com";
   if (document.getElementById("userLogoutHomeBtn")) return;
 
