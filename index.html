@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d18" />
+  <title>BAC 2027 | منصة البكالوريا الاحترافية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Grand Creator Intro Banner -->
+  <div class="creator-splash" id="creatorSplash">
+    <div class="splash-card">
+      <div class="splash-badge">BAC 2027 • منصة البكالوريا الاحترافية</div>
+      <div class="splash-logo">M</div>
+      <h1>تم الصنع والتطوير من طرف<br><span>معتز عمي</span></h1>
+      <div class="splash-message-box">
+        <p class="splash-lead">رسالة تقدير واحترام لكل طالب وطالبة ✦</p>
+        <p class="splash-sub">أهلاً بكم جميعاً في هذه المنصة التي صُنعت بكل صدق وإخلاص من أجلكم. لقد حاولت جاهداً أن أضع بين أيديكم كل ما أستطيع، وأن أجمع لكم أفضل المصادر، وأدقّ الخطط، وأقوى أدوات التنظيم والمتابعة؛ ليس لشيءٍ سوى لأنني أؤمن بقدرة كل واحدٍ منكم على الوصول وتحقيق حلمه في شهادة البكالوريا 2027.</p>
+        <p class="splash-sub" style="margin-top:8px;">كل جهدٍ صغير تبذله اليوم يصنع فارقاً كبيراً غداً. أتمنى لكم من أعماق قلبي التوفيق والنجاح والتميز، وبإذن الله نحتفل معاً بوصولكم جميعاً إلى أعلى المراتب.</p>
+        <span class="splash-sign">— أخوكم ومطوّر المنصة: معتز عمي</span>
+      </div>
+      <div class="splash-features">
+        <div><strong>8 مواد</strong><small>2 من أبرز الأساتذة لكل مادة</small></div>
+        <div><strong>6 ساعات</strong><small>نظام يومي مضبوط ومرن</small></div>
+        <div><strong>عدم انقطاع</strong><small>سلسلة التزام ووضع إنقاذ</small></div>
+      </div>
+      <a class="splash-ig" href="https://instagram.com/i188l3" target="_blank" rel="noopener">Instagram: @i188l3 ↗</a>
+      <button type="button" class="primary-btn splash-enter-btn" id="enterAppBtn">دخول إلى المنصة 🚀</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">B</div>
+        <div>
+          <strong>BAC 2027</strong>
+          <small>منصة البكالوريا الاحترافية</small>
+        </div>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" title="إغلاق">✕</button>
+      </div>
+
+      <div class="side-label">القائمة الرئيسية</div>
+      <nav id="nav">
+        <button class="nav-item active" data-view="home">⌂ <span>الرئيسية</span></button>
+        <button class="nav-item" data-view="goals">◎ <span>أهداف شعبتي</span></button>
+        <button class="nav-item" data-view="planner">▦ <span>خطة الأسبوع الأول</span></button>
+        <button class="nav-item" data-view="subjects">▤ <span>الفيديوهات والموارد</span></button>
+        <button class="nav-item" data-view="progress">◷ <span>تقدم المجموعة</span></button>
+        <button class="nav-item" data-view="chat">✉ <span>محادثة الأصدقاء</span><i class="live-dot"></i></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="mini-card">
+          <span class="mini-icon">✦</span>
+          <div>
+            <b>6 ساعات يومياً</b>
+            <small>4 س رئيسية + 2 س ثانوية</small>
+          </div>
+        </div>
+        <div class="profile">
+          <div class="avatar" id="profileAvatar">أ</div>
+          <div style="flex:1;min-width:0">
+            <select id="memberSelect" class="profile-select" title="اختر العضو"></select>
+            <small id="profileMeta">علوم تجريبية — الجزائر</small>
+            <button type="button" class="edit-profile-btn" id="editProfileBtn">تعديل معلوماتي</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button class="icon-btn mobile-only" id="openSidebarBtn" title="فتح القائمة">☰</button>
+          <div>
+            <div class="eyebrow">رحلة النجاح نحو شهادة البكالوريا 2027</div>
+            <h1 id="pageTitle">مساء الخير، بطل! 👋</h1>
+            <p id="pageSubtitle">كل يوم دراسة يقرّبنا خطوة من الهدف.</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span class="pill"><span class="green-dot"></span> مساحة المجموعة</span>
+          <button class="icon-btn" id="focusBtn" title="وضع التركيز">◉</button>
+        </div>
+      </header>
+
+      <!-- HOME VIEW -->
+      <section id="homeView" class="view">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="tag" id="homeBranchTag">شعبة: علوم تجريبية</span>
+            <h2>مرحباً بك في <em>BAC 2027</em></h2>
+            <p id="countdownLabel">الوقت المتبقي لشهادة بكالوريا 2027 (تقديرياً: 13 جوان 2027)</p>
+
+            <div class="countdown-inline">
+              <div class="cd-box"><strong id="cdDays">00</strong><small>يوم</small></div>
+              <div class="cd-box"><strong id="cdHours">00</strong><small>ساعة</small></div>
+              <div class="cd-box"><strong id="cdMins">00</strong><small>دقيقة</small></div>
+              <div class="cd-box"><strong id="cdSecs">00</strong><small>ثانية</small></div>
+            </div>
+
+            <div class="hero-controls">
+              <select id="presetDateSelect" title="اختر يوماً محدداً للعدّاد">
+                <option value="">اختر يوماً محدداً للعدّاد...</option>
+                <option value="2027-02-01">بداية الفصل الثاني (1 فيفري 2027)</option>
+                <option value="2027-04-01">بداية المراجعة المكثفة (1 أفريل 2027)</option>
+                <option value="2027-06-01">بداية جوان (1 جوان 2027)</option>
+                <option value="2027-06-13">يوم البكالوريا (تقديري: 13 جوان 2027)</option>
+              </select>
+              <input type="date" id="customExamDate" title="أو أدخل تاريخاً مخصصاً" />
+              <button class="primary-btn sm" id="saveExamDateBtn">تطبيق اليوم</button>
+              <button class="outline-btn sm" id="clearExamDateBtn">إرجاع</button>
+            </div>
+          </div>
+
+          <div class="hero-art">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="book">✦<strong>BAC</strong><small>2027</small></div>
+            <div class="float f1">✓</div>
+            <div class="float f2">✎</div>
+            <div class="float f3">★</div>
+          </div>
+        </div>
+
+        <!-- Big Headings Only Hub -->
+        <div class="hub-grid">
+          <button type="button" class="hub-card" data-go="goals">
+            <div class="hub-icon">🎯</div>
+            <h3>أهداف شعبتي</h3>
+            <p id="hubGoalsSub">الأهداف والمواد الأساسية حسب شعبتك</p>
+            <span>الدخول إلى الصفحة ←</span>
+          </button>
+
+          <button type="button" class="hub-card blue" data-go="planner">
+            <div class="hub-icon">📅</div>
+            <h3>خطة الأسبوع والمهام</h3>
+            <p>مهام مخصصة يومياً مع فيديو لكل مهمة</p>
+            <span>الدخول إلى الصفحة ←</span>
+          </button>
+
+          <button type="button" class="hub-card green" data-go="subjects">
+            <div class="hub-icon">📺</div>
+            <h3>الأساتذة والفيديوهات</h3>
+            <p>أفضل الأساتذة والموارد الخاصة بشعبتك</p>
+            <span>الدخول إلى الصفحة ←</span>
+          </button>
+
+          <button type="button" class="hub-card orange" data-go="progress">
+            <div class="hub-icon">🏆</div>
+            <h3>تقدم المجموعة</h3>
+            <p>الترتيب، الإحصائيات ورابط الدعوة</p>
+            <span>الدخول إلى الصفحة ←</span>
+          </button>
+
+          <button type="button" class="hub-card" data-go="chat">
+            <div class="hub-icon">💬</div>
+            <h3>محادثة الأصدقاء</h3>
+            <p>التواصل، التشجيع ومشاركة الروابط</p>
+            <span>الدخول إلى الصفحة ←</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- GOALS & CONTINUITY VIEW (SEPARATE PAGE) -->
+      <section id="goalsView" class="view hidden">
+        <div class="section-intro">
+          <div>
+            <span class="tag" id="goalsBranchTag">شعبة: علوم تجريبية</span>
+            <h2>أهداف وميثاق الاستمرارية</h2>
+            <p>أهداف مخصصة لشعبتك مع سلسلة التزام يومية ووضع الإنقاذ.</p>
+          </div>
+          <button class="outline-btn sm" data-go="home">→ الرجوع للرئيسية</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top"><span>نسبة إنجاز اليوم</span><span class="stat-icon purple">↗</span></div>
+            <strong id="todayPct">0%</strong>
+            <small id="todayDoneText">0 / 0 مهام مكتملة</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>الساعات المنجزة</span><span class="stat-icon blue">◷</span></div>
+            <strong id="totalHours">0 س</strong>
+            <small>من أصل 42 ساعة (الأسبوع الأول)</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>الأيام المكتملة</span><span class="stat-icon green">✓</span></div>
+            <strong id="completedDays">0 / 7</strong>
+            <small>واصل، أنت تتقدم!</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>سلسلة الاستمرارية</span><span class="stat-icon purple">🔥</span></div>
+            <strong id="streakDays">0 يوم</strong>
+            <small id="streakStatus">ابدأ اليوم 1 وابقَ متصلاً</small>
+          </article>
+        </div>
+
+        <section class="panel" style="margin-bottom:18px">
+          <div class="panel-head">
+            <div>
+              <h3>الأهداف الأساسية لشعبتك</h3>
+              <p id="goalsIntroText">موزّعة حسب المعاملات الرسمية لشعبتك</p>
+            </div>
+          </div>
+          <div class="goals-grid" id="branchGoalsGrid"></div>
+        </section>
+
+        <section class="panel continuity-banner">
+          <div class="continuity-top">
+            <div>
+              <span class="tag">ميثاق عدم الانقطاع</span>
+              <h3 id="continuityHeadline">قاعدة الحد الأدنى: 45 دقيقة لا تُكسر مهما كان يومك ثقيلاً</h3>
+              <p id="continuitySub">الاستمرارية تهزم الكثافة المتقطعة. لا تصفّر أسبوعك بسبب يوم ناقص.</p>
+            </div>
+            <div class="continuity-actions">
+              <button type="button" class="outline-btn sm" id="rescueDayBtn">وضع الإنقاذ (حد أدنى)</button>
+              <button type="button" class="primary-btn sm" id="openBoostModalBtn">جرعة تحفيز 🔥</button>
+            </div>
+          </div>
+          <div class="streak-dots" id="streakDots"></div>
+        </section>
+      </section>
+
+      <!-- PLANNER VIEW -->
+      <section id="plannerView" class="view hidden">
+        <div class="section-intro">
+          <div>
+            <span class="tag" id="autoWeekBadge">تلقائي: الأسبوع 1</span>
+            <h2 id="plannerWeekHeading">الأسبوع 1: الانطلاقة وتثبيت الأساسيات</h2>
+            <p id="plannerWeekSub">تحديث تلقائي كل أسبوع • نظام 6 ساعات يومياً مع فيديو لكل مهمة.</p>
+          </div>
+          <div class="backup-actions">
+            <select id="weekSelect" class="outline-btn sm" title="اختر الأسبوع">
+              <option value="1">الأسبوع 1</option>
+              <option value="2">الأسبوع 2</option>
+              <option value="3">الأسبوع 3</option>
+              <option value="4">الأسبوع 4</option>
+            </select>
+            <button class="outline-btn sm" id="autoWeekResetBtn" title="العودة للأسبوع الحالي تلقائياً">↻ تلقائي</button>
+            <button class="outline-btn sm" id="exportDataBtn">تصدير JSON</button>
+            <button class="outline-btn sm" id="importTriggerBtn">استيراد</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" />
+            <button class="outline-btn sm danger-text" id="resetMemberBtn">تصفير</button>
+          </div>
+        </div>
+
+        <div class="day-tabs" id="dayTabs"></div>
+
+        <div class="content-grid equal">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h3 id="mainTitle">المادة الرئيسية — 4 ساعات</h3>
+                <p>تركيز عميق وتطبيق من مواضيع البكالوريا</p>
+              </div>
+            </div>
+            <div id="mainTasks" class="task-list"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h3 id="subTitle">المادة الثانوية — ساعتان</h3>
+                <p>فهم وحفظ وتدريب مستمر</p>
+              </div>
+            </div>
+            <div id="subTasks" class="task-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- SUBJECTS & VIDEOS VIEW -->
+      <section id="subjectsView" class="view hidden">
+        <div class="section-intro">
+          <div>
+            <span class="tag">مكتبة التعلم</span>
+            <h2>فيديوهات الأساتذة والموارد</h2>
+            <p>روابط بحث مباشرة على YouTube لأشهر الأساتذة الجزائريين مع روابط المواضيع الرسمية.</p>
+          </div>
+        </div>
+
+        <div class="day-tabs" id="videoFilters">
+          <button class="tab-btn active" data-subject="all">الكل</button>
+          <button class="tab-btn" data-subject="bio">علوم الطبيعة</button>
+          <button class="tab-btn" data-subject="math">الرياضيات</button>
+          <button class="tab-btn" data-subject="phy">الفيزياء</button>
+          <button class="tab-btn" data-subject="other">مواد أخرى</button>
+        </div>
+
+        <div id="videosGrid" class="lesson-grid"></div>
+
+        <div class="content-grid equal" style="margin-top:18px">
+          <section class="panel">
+            <div class="panel-head"><div><h3>الخرائط الذهنية والملخصات</h3></div></div>
+            <a class="resource-link" href="https://www.google.com/search?q=خرائط+ذهنية+علوم+طبيعية+بكالوريا+الجزائر" target="_blank" rel="noopener">خرائط ذهنية علوم طبيعية <span>بحث ↗</span></a>
+            <a class="resource-link" href="https://www.google.com/search?q=ملخصات+رياضيات+وفيزياء+بكالوريا+علوم+تجريبية+الجزائر" target="_blank" rel="noopener">ملخصات رياضيات وفيزياء <span>بحث ↗</span></a>
+            <a class="resource-link" href="https://www.google.com/search?q=مصطلحات+وتواريخ+التاريخ+والجغرافيا+بكالوريا+الجزائر" target="_blank" rel="noopener">مصطلحات وتواريخ واجتماعيات <span>بحث ↗</span></a>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head"><div><h3>مواضيع البكالوريا الرسمية</h3></div></div>
+            <a class="resource-link" href="https://www.onec.dz/" target="_blank" rel="noopener">الديوان الوطني للامتحانات (ONEC) <span>رسمي ↗</span></a>
+            <a class="resource-link" href="https://www.google.com/search?q=مواضيع+بكالوريا+علوم+تجريبية+مع+التصحيح+النموذجي" target="_blank" rel="noopener">أرشيف المواضيع مع التصحيح <span>بحث ↗</span></a>
+            <a class="resource-link" href="https://www.education.gov.dz/" target="_blank" rel="noopener">وزارة التربية الوطنية <span>رسمي ↗</span></a>
+          </section>
+        </div>
+      </section>
+
+      <!-- PROGRESS VIEW -->
+      <section id="progressView" class="view hidden">
+        <div class="section-intro">
+          <div>
+            <span class="tag">ننجح معاً</span>
+            <h2>تقدم المجموعة</h2>
+            <p>تابعوا الإنجاز والترتيب معاً. حالياً البيانات محفوظة على هذا الجهاز فقط.</p>
+          </div>
+        </div>
+
+                <div class="panel invite-panel">
+          <div class="panel-head">
+            <div>
+              <h3>🔗 رابط الدعوة الخاص بك (انضمام حقيقي)</h3>
+              <p>شارك هذا الرابط مع أصدقائك؛ عند فتحه وإدخال أسمائهم يُضافون تلقائياً إلى قائمة المجموعة.</p>
+            </div>
+          </div>
+          <div class="invite-row">
+            <input id="inviteLinkInput" type="text" readonly value="" />
+            <button type="button" class="primary-btn sm" id="copyInviteBtn">نسخ رابط الدعوة</button>
+          </div>
+          <p class="hint" id="inviteNotice" style="margin-top:8px">
+            ملاحظة تقنية: حالياً يعمل الانضمام محلياً على كل جهاز. لتظهر قائمة كل الأصدقاء <strong>في نفس اللحظة للجميع</strong> عند دخول أي شخص من هاتفه، تحتاج لربط الموقع بقاعدة بيانات سحابية مجانية مثل <strong>Firebase</strong> أو <strong>Supabase</strong>.
+          </p>
+        </div>
+
+        <div class="panel group-summary">
+          <div class="group-sum-top">
+            <span>متوسط تقدم المجموعة</span>
+            <strong id="groupAverage">0%</strong>
+          </div>
+          <div class="progress-track"><div id="groupBar"></div></div>
+          <small id="memberCount">0 أعضاء</small>
+        </div>
+
+        <div id="membersList" class="members-list"></div>
+
+        <div class="add-task" style="margin-top:16px">
+          <input id="newMemberInput" placeholder="أضف اسم صديق جديد..." />
+          <button id="addMemberBtn">＋ إضافة صديق</button>
+        </div>
+      </section>
+
+      <!-- CHAT VIEW -->
+      <section id="chatView" class="view hidden">
+        <div class="section-intro">
+          <div>
+            <span class="tag">نبقى على تواصل</span>
+            <h2>محادثة الأصدقاء</h2>
+            <p>رسائل خفيفة وتشجيع ومشاركة روابط الدروس.</p>
+          </div>
+          <span class="pill"><span class="green-dot"></span> تجريبي محلي</span>
+        </div>
+
+        <div class="chat-panel">
+          <div class="chat-head">
+            <div class="avatar">B</div>
+            <div>
+              <b>مجموعة BAC 2027</b>
+              <small>محادثة محلية على هذا الجهاز</small>
+            </div>
+          </div>
+          <div id="messages" class="messages"></div>
+          <form id="chatForm" class="chat-compose">
+            <input id="messageInput" placeholder="اكتب رسالة لطيفة..." maxlength="500" />
+            <button type="submit">إرسال ↑</button>
+          </form>
+        </div>
+        <p class="hint">للمزامنة الفورية بين الهواتف، يُربط المشروع في المرحلة التالية بقاعدة بيانات سحابية مثل Supabase أو Firebase.</p>
+      </section>
+
+      <footer class="pro-footer">
+        <div>تم التصميم والتطوير بكل شغف من طرف <strong>معتز عمي</strong> <span>✦</span> منصة <strong>BAC 2027</strong> الاحترافية</div>
+        <a class="footer-ig" href="https://instagram.com/i188l3" target="_blank" rel="noopener">📸 إنستغرام: @i188l3</a>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Video Modal -->
+  <div class="modal-backdrop" id="videoModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <strong id="modalTaskTitle">فيديو المهمة</strong>
+          <small id="modalTeacherInfo"></small>
+        </div>
+        <button class="icon-btn" id="closeModalBtn" title="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="video-embed-wrap" id="videoEmbedWrap"></div>
+        <div class="modal-actions">
+          <a id="openYoutubeExternal" class="primary-btn sm" target="_blank" rel="noopener">فتح في YouTube ↗</a>
+          <div class="custom-url-row">
+            <input id="customVideoUrlInput" type="url" placeholder="الصق رابط فيديو YouTube مباشر لتثبيته لهذه المهمة..." />
+            <button class="outline-btn sm" id="saveCustomVideoBtn">حفظ الرابط</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- Onboarding Welcome Modal -->
+  <div class="modal-backdrop" id="onboardingModal">
+    <div class="modal-card onboarding-card">
+      <div class="modal-head">
+        <div>
+          <strong style="font-size:19px">مرحباً بك في BAC 2027! 🎓</strong>
+          <small>اكتب اسمك الحقيقي الكامل (يُمنع تكرار الأسماء المسجلة مسبقاً)</small>
+        </div>
+        <button class="icon-btn hidden" id="closeOnboardingBtn" title="إغلاق">✕</button>
+      </div>
+      <form id="onboardingForm" class="modal-body">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="obName">الاسم الحقيقي الكامل (غير مكرر) *</label>
+            <input id="obName" type="text" required placeholder="مثال: محمد أمين بن علي" maxlength="40" />
+          </div>
+          <div class="form-field">
+            <label for="obBranch">الشعبة</label>
+            <select id="obBranch">
+              <option value="علوم تجريبية">علوم تجريبية</option>
+              <option value="رياضيات">رياضيات</option>
+              <option value="تقني رياضي">تقني رياضي</option>
+              <option value="تسيير واقتصاد">تسيير واقتصاد</option>
+              <option value="آداب وفلسفة">آداب وفلسفة</option>
+              <option value="لغات أجنبية">لغات أجنبية</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="obTargetAvg">المعدل المستهدف (من 20)</label>
+            <input id="obTargetAvg" type="number" min="10" max="20" step="0.25" placeholder="مثال: 16.50" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="obGoal">هدفك أو رسالتك التحفيزية (اختياري)</label>
+          <input id="obGoal" type="text" placeholder="مثال: كلية الطب / هندسة إعلام آلي — لا للتراجع!" maxlength="90" />
+        </div>
+        <div class="modal-actions" style="flex-direction:row;justify-content:flex-end;gap:10px;margin-top:4px">
+          <button type="submit" class="primary-btn">حفظ والانطلاق 🚀</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  
+  <!-- Motivation & Continuity Modal -->
+  <div class="modal-backdrop" id="boostModal">
+    <div class="modal-card onboarding-card">
+      <div class="modal-head">
+        <div>
+          <strong style="font-size:18px">جرعة تحفيز وثبات 🔥</strong>
+          <small>رسالة مصممة لليوم الذي يقلّ فيه الشغف</small>
+        </div>
+        <button class="icon-btn" id="closeBoostModalBtn" title="إغلاق">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="boost-quote-box">
+          <p id="boostQuoteText">الانضباط هو أن تفعل ما اتفقت عليه مع نفسك حتى بعد أن يزول حماس البداية.</p>
+          <small id="boostContextText"></small>
+        </div>
+        <div class="rescue-steps">
+          <b>إذا انقطعت أو شعرت بالفتور اليوم:</b>
+          <p>1. افتح مهمة واحدة فقط مدتها 20–30 دقيقة أو شاهد الفيديو المرتبط بها.</p>
+          <p>2. اكتب سطراً واحداً في دفتر الملاحظات بدل ترك اليوم فارغاً.</p>
+          <p>3. غداً تعود إلى 6 ساعات كاملة دون تأنيب يوقفك.</p>
+        </div>
+        <div class="modal-actions" style="flex-direction:row;justify-content:space-between;gap:10px">
+          <button type="button" class="outline-btn sm" id="nextBoostQuoteBtn">رسالة أخرى ↻</button>
+          <button type="button" class="primary-btn sm" id="confirmRescueBtn">تفعيل وضع الإنقاذ اليوم</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="التنقل السريع">
+    <button type="button" class="mbn-item active" data-view="home"><span>⌂</span><small>الرئيسية</small></button>
+    <button type="button" class="mbn-item" data-view="goals"><span>◎</span><small>أهدافي</small></button>
+    <button type="button" class="mbn-item" data-view="planner"><span>▦</span><small>الخطة</small></button>
+    <button type="button" class="mbn-item" data-view="subjects"><span>▤</span><small>الفيديوهات</small></button>
+    <button type="button" class="mbn-item" data-view="chat"><span>✉</span><small>المحادثة</small></button>
+  </nav>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
