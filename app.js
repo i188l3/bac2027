@@ -1302,3 +1302,26 @@ const BAC_21_WEEKS = [
   if (typeof renderTasks === "function") renderTasks();
   if (typeof renderStats === "function") renderStats();
 })();
+// ================= إضافة زر تسجيل الخروج بجانب تعديل المعلومات =================
+(function addLogoutButton() {
+  const editBtn = Array.from(document.querySelectorAll("button, a, div")).find(
+    el => el.textContent && el.textContent.trim() === "تعديل معلومات"
+  );
+  if (!editBtn || document.getElementById("logoutBtn")) return;
+
+  const logoutBtn = document.createElement("button");
+  logoutBtn.id = "logoutBtn";
+  logoutBtn.type = "button";
+  logoutBtn.textContent = "تسجيل خروج";
+  logoutBtn.style.cssText = "margin-right: 6px; padding: 4px 10px; font-size: 11px; border-radius: 8px; border: 1px solid rgba(255,90,90,0.4); background: rgba(255,70,70,0.15); color: #ff7b7b; cursor: pointer; font-family: inherit;";
+
+  logoutBtn.addEventListener("click", () => {
+    if (confirm("هل أنت متأكد من تسجيل الخروج؟")) {
+      if (typeof STATE_KEY !== "undefined") localStorage.removeItem(STATE_KEY);
+      localStorage.clear();
+      location.reload();
+    }
+  });
+
+  editBtn.parentNode.insertBefore(logoutBtn, editBtn.nextSibling);
+})();
