@@ -1,5 +1,5 @@
-
 const STATE_KEY = "bac2027_moataz_ami_v18";
+const YT_SEARCH_BASE = "https://www." + "youtube" + ".com/results?search_query=";
 
 const BRANCH_DATA = {
   "علوم تجريبية": {
@@ -100,7 +100,6 @@ function getCurrentBranch() {
   const b = (state.userProfile && state.userProfile.branch) || "علوم تجريبية";
   return BRANCH_DATA[b] ? b : "علوم تجريبية";
 }
-
 
 const plan = [
   {
@@ -211,28 +210,20 @@ const plan = [
 ];
 
 const featuredTeachers = [
-  // علوم الطبيعة والحياة
   { subject: "bio", label: "علوم الطبيعة", teacher: "الأستاذ شاوش", topic: "دروس وتمارين العلوم التجريبية", query: "الأستاذ شاوش علوم طبيعية بكالوريا الجزائر" },
   { subject: "bio", label: "علوم الطبيعة", teacher: "الأستاذة كتفي شريف", topic: "تركيب البروتين والمنهجية", query: "الأستاذة كتفي شريف علوم طبيعية بكالوريا" },
-  // الرياضيات
   { subject: "math", label: "الرياضيات", teacher: "الأستاذ نور الدين", topic: "الدوال والنهايات والاحتمالات", query: "نور الدين رياضيات بكالوريا النهايات" },
   { subject: "math", label: "الرياضيات", teacher: "الأستاذ جوفر", topic: "المراجعة الشاملة للرياضيات", query: "جوفر رياضيات بكالوريا الجزائر" },
-  // العلوم الفيزيائية
   { subject: "phy", label: "الفيزياء", teacher: "الأستاذ عبد اللطيف", topic: "دروس الفيزياء والتمارين المحلولة", query: "الأستاذ عبد اللطيف فيزياء بكالوريا الجزائر" },
   { subject: "phy", label: "الفيزياء", teacher: "الأستاذ زيرق", topic: "المتابعة الزمنية والوحدات", query: "زيرق فيزياء بكالوريا المتابعة الزمنية" },
-  // التاريخ والجغرافيا
   { subject: "other", label: "الاجتماعيات", teacher: "الأستاذ بورنان", topic: "التاريخ والجغرافيا للبكالوريا", query: "بورنان تاريخ وجغرافيا بكالوريا" },
   { subject: "other", label: "الاجتماعيات", teacher: "الأستاذ عادل إسلام", topic: "ملخصات وتواريخ الاجتماعيات", query: "الأستاذ عادل إسلام تاريخ وجغرافيا بكالوريا" },
-  // الفلسفة
   { subject: "other", label: "الفلسفة", teacher: "الأستاذ خليل سعيداني", topic: "منهجية المقالة الفلسفية", query: "خليل سعيداني فلسفة بكالوريا" },
   { subject: "other", label: "الفلسفة", teacher: "الأستاذ بن الشيخ", topic: "مقالات فلسفة علوم تجريبية", query: "الأستاذ بن الشيخ فلسفة بكالوريا" },
-  // اللغة العربية
   { subject: "other", label: "اللغة العربية", teacher: "الأستاذ حيقون", topic: "البناء اللغوي والفكري", query: "الأستاذ حيقون لغة عربية بكالوريا" },
   { subject: "other", label: "اللغة العربية", teacher: "الأستاذ بوعزة", topic: "حل مواضيع اللغة العربية", query: "الأستاذ بوعزة لغة عربية بكالوريا" },
-  // التربية الإسلامية
   { subject: "other", label: "التربية الإسلامية", teacher: "الأستاذ شمس الدين", topic: "دروس الشريعة الإسلامية", query: "الأستاذ شمس الدين تربية إسلامية بكالوريا" },
   { subject: "other", label: "التربية الإسلامية", teacher: "الأستاذ بن عيسى", topic: "ملخصات ومواضيع الشريعة", query: "الأستاذ بن عيسى تربية إسلامية بكالوريا" },
-  // اللغات الأجنبية
   { subject: "other", label: "الإنجليزية", teacher: "English BAC DZ", topic: "قواعد ومواضيع الإنجليزية", query: "bac algerie english grammar unit 1" },
   { subject: "other", label: "الفرنسية", teacher: "Français BAC DZ", topic: "منهجية النص التاريخي والحجاجي", query: "texte historique bac algerie methode" }
 ];
@@ -242,8 +233,8 @@ const viewMeta = {
   goals: { title: "أهداف شعبتي", sub: "الأهداف الأساسية وميثاق الاستمرارية." },
   planner: { title: "خطة الأسبوع الأول", sub: "نظام 6 ساعات يومياً — مادة رئيسية 4 س + ثانوية 2 س." },
   subjects: { title: "الفيديوهات والموارد", sub: "أشهر الأساتذة الجزائريين ومواضيع البكالوريا الرسمية." },
-  progress: { title: "تقدم المجموعة", sub: "متابعة ترتيب وساعات إنجاز الأصدقاء." },
-  chat: { title: "محادثة الأصدقاء", sub: "تشجيع وملاحظات ومشاركة الروابط." }
+  progress: { title: "تقدم المجموعة", sub: "متابعة ترتيب وساعات إنجاز الأصدقاء (مباشر أونلاين)." },
+  chat: { title: "محادثة الأصدقاء", sub: "دردشة مباشرة أونلاين مع المجموعة." }
 };
 
 function defaultState() {
@@ -263,6 +254,49 @@ function defaultState() {
 
 let state = loadState();
 let currentDay = 0;
+
+function syncMemberToCloud(name) {
+  if (!window.fbDB || !name || name === "أنا") return;
+  const safeKey = encodeURIComponent(name).replace(/\./g, "%2E");
+  window.fbDB.ref("bac2027/members/" + safeKey).set({
+    name: name,
+    progress: getMemberProgress(name),
+    updatedAt: Date.now()
+  });
+}
+
+function initFirebaseRealtime() {
+  if (!window.fbDB) return;
+
+  window.fbDB.ref("bac2027/members").on("value", (snapshot) => {
+    const data = snapshot.val() || {};
+    Object.values(data).forEach((item) => {
+      if (!item || !item.name) return;
+      if (!state.members.includes(item.name)) {
+        state.members.push(item.name);
+      }
+      if (item.name !== state.activeMember) {
+        state.progress[item.name] = item.progress || {};
+      }
+    });
+    saveState();
+    renderMemberSelect();
+    renderLeaderboard();
+  });
+
+  window.fbDB.ref("bac2027/chat").limitToLast(100).on("value", (snapshot) => {
+    const data = snapshot.val();
+    if (data) {
+      state.chat = Object.values(data);
+      saveState();
+      renderChat();
+    }
+  });
+
+  if (state.activeMember && state.activeMember !== "أنا") {
+    syncMemberToCloud(state.activeMember);
+  }
+}
 
 const PROGRAM_START_DATE = new Date("2027-01-01T00:00:00");
 
@@ -346,7 +380,7 @@ function openVideoModal(task) {
   currentModalTask = task;
   const savedUrl = state.customVideos[task.id] || "";
   const ytId = extractYouTubeId(savedUrl);
-  const searchUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(task.query || task.title);
+  const searchUrl = YT_SEARCH_BASE + encodeURIComponent(task.query || task.title);
 
   document.getElementById("modalTaskTitle").textContent = task.title;
   document.getElementById("modalTeacherInfo").textContent = `${task.teacher || "أستاذ BAC"} • ${task.time}`;
@@ -355,7 +389,7 @@ function openVideoModal(task) {
 
   const wrap = document.getElementById("videoEmbedWrap");
   if (ytId) {
-    wrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}" allowfullscreen loading="lazy"></iframe>`;
+    wrap.innerHTML = `<iframe src="https://youtube.com{ytId}" allowfullscreen loading="lazy"></iframe>`;
   } else {
     wrap.innerHTML = `
       <div class="video-placeholder">
@@ -372,9 +406,6 @@ function closeVideoModal() {
   document.getElementById("videoEmbedWrap").innerHTML = "";
   currentModalTask = null;
 }
-
-
-
 function normalizeName(name) {
   return (name || "").trim().replace(/\s+/g, " ").toLowerCase();
 }
@@ -492,6 +523,7 @@ function createTaskEl(task) {
   input.addEventListener("change", (e) => {
     mp[task.id] = e.target.checked;
     saveState();
+    syncMemberToCloud(state.activeMember);
     renderTasks();
     renderStats();
     renderLeaderboard();
@@ -583,7 +615,7 @@ function renderVideos() {
     a.className = "video-card";
     a.target = "_blank";
     a.rel = "noopener";
-    a.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(v.query);
+    a.href = YT_SEARCH_BASE + encodeURIComponent(v.query);
     a.innerHTML = `
       <div>
         <strong>${v.teacher}</strong>
@@ -607,8 +639,7 @@ function renderChat() {
   });
   box.scrollTop = box.scrollHeight;
 }
-
-const AUTO_BAC_DATE = new Date("2027-06-13T08:00:00"); // موعد تقديري منتصف جوان 2027
+const AUTO_BAC_DATE = new Date("2027-06-13T08:00:00");
 
 function getTargetDate() {
   if (state.examDate) {
@@ -637,7 +668,6 @@ function setSidebarOpen(open) {
   document.getElementById("sidebar").classList.toggle("open", open);
   document.getElementById("drawerBackdrop").classList.toggle("open", open);
 }
-
 
 function openOnboardingModal(allowClose = false) {
   const modal = document.getElementById("onboardingModal");
@@ -681,7 +711,6 @@ function applyUserProfileUI() {
   }
 }
 
-
 const boostQuotes = [
   "الانضباط هو أن تفعل ما اتفقت عليه مع نفسك حتى بعد أن يزول حماس البداية.",
   "يوم واحد فيه 45 دقيقة تركيز أفضل من أسبوع كامل من الانتظار المثالي.",
@@ -708,7 +737,6 @@ function calcStreak(name) {
     return "none";
   });
 
-  // Longest / active streak from latest active day backwards
   let streak = 0;
   for (let i = statuses.length - 1; i >= 0; i--) {
     if (statuses[i] !== "none") streak++;
@@ -764,7 +792,6 @@ function closeBoostModal() {
   document.getElementById("boostModal").classList.remove("open");
 }
 
-
 function initCreatorSplash() {
   const splash = document.getElementById("creatorSplash");
   const btn = document.getElementById("enterAppBtn");
@@ -779,7 +806,6 @@ function initCreatorSplash() {
     }, 350);
   });
 }
-
 
 function getInviteUrl() {
   const base = window.location.origin + window.location.pathname;
@@ -809,7 +835,6 @@ function setupInviteLink() {
 function checkInviteArrival() {
   const params = new URLSearchParams(window.location.search);
   if (params.get("invite") === "moataz2027" || params.get("join") === "1") {
-    const splash = document.getElementById("creatorSplash");
     const enterBtn = document.getElementById("enterAppBtn");
     if (enterBtn) {
       enterBtn.textContent = "قبول الدعوة والانضمام للمجموعة 🚀";
@@ -820,7 +845,6 @@ function checkInviteArrival() {
     }
   }
 }
-
 
 function renderBranchGoals() {
   const branchKey = getCurrentBranch();
@@ -869,8 +893,6 @@ function bindEvents() {
     btn.addEventListener("click", () => switchView(btn.dataset.go));
   });
 
-  
-  
   document.getElementById("openBoostModalBtn").addEventListener("click", openBoostModal);
   document.getElementById("closeBoostModalBtn").addEventListener("click", closeBoostModal);
   document.getElementById("boostModal").addEventListener("click", (e) => {
@@ -885,7 +907,7 @@ function bindEvents() {
     mr[currentDay] = true;
     saveState();
     renderContinuity();
-  renderBranchGoals();
+    renderBranchGoals();
     closeBoostModal();
     showToast("تم تفعيل وضع الإنقاذ لليوم — الاستمرارية محفوظة");
   };
@@ -895,7 +917,6 @@ function bindEvents() {
   document.getElementById("editProfileBtn").addEventListener("click", () => {
     openOnboardingModal(true);
   });
-
   document.getElementById("closeOnboardingBtn").addEventListener("click", () => {
     closeOnboardingModal();
   });
@@ -919,7 +940,6 @@ function bindEvents() {
     const oldName = state.userProfile ? state.userProfile.name : null;
     state.userProfile = { name, branch, targetAvg, goal };
 
-    // Sync name with members list & activeMember
     if (oldName && oldName !== name && state.members.includes(oldName)) {
       const idx = state.members.indexOf(oldName);
       state.members[idx] = name;
@@ -928,7 +948,6 @@ function bindEvents() {
         delete state.progress[oldName];
       }
     } else if (!state.members.includes(name)) {
-      // Replace default placeholder "أنا" if present
       const defaultIdx = state.members.indexOf("أنا");
       if (defaultIdx !== -1 && !oldName) {
         state.members[defaultIdx] = name;
@@ -943,9 +962,10 @@ function bindEvents() {
 
     state.activeMember = name;
     saveState();
+    syncMemberToCloud(name);
     renderAll();
     closeOnboardingModal();
-    showToast(`مرحباً بك يا ${name}! بالتوفيق في رحلتك`);
+    showToast(`مرحباً بك يا ${name}! تم ربط حسابك أونلاين`);
   });
 
   document.getElementById("openSidebarBtn").addEventListener("click", () => setSidebarOpen(true));
@@ -999,6 +1019,7 @@ function bindEvents() {
   document.getElementById("memberSelect").addEventListener("change", (e) => {
     state.activeMember = e.target.value;
     saveState();
+    syncMemberToCloud(state.activeMember);
     renderAll();
     showToast("تم التبديل إلى: " + state.activeMember);
   });
@@ -1016,8 +1037,9 @@ function bindEvents() {
     state.activeMember = name;
     input.value = "";
     saveState();
+    syncMemberToCloud(name);
     renderAll();
-    showToast("تمت إضافة " + name);
+    showToast("تمت إضافة " + name + " أونلاين");
   });
 
   document.getElementById("presetDateSelect").addEventListener("change", (e) => {
@@ -1057,13 +1079,14 @@ function bindEvents() {
     const text = input.value.trim();
     if (!text) return;
     const now = new Date().toLocaleTimeString("ar-DZ", { hour: "2-digit", minute: "2-digit" });
-    state.chat.push({ author: state.activeMember, text, time: now });
+    const msgObj = { author: state.activeMember, text, time: now };
+    state.chat.push(msgObj);
     input.value = "";
     saveState();
+    if (window.fbDB) {
+      window.fbDB.ref("bac2027/chat").push(msgObj);
+    }
     renderChat();
-  applyUserProfileUI();
-  renderContinuity();
-  renderBranchGoals();
   });
 
   document.getElementById("exportDataBtn").addEventListener("click", () => {
@@ -1100,6 +1123,7 @@ function bindEvents() {
     if (!confirm(`هل أنت متأكد من تصفير تقدّم "${state.activeMember}"؟`)) return;
     state.progress[state.activeMember] = {};
     saveState();
+    syncMemberToCloud(state.activeMember);
     renderAll();
     showToast("تم تصفير تقدم العضو");
   });
@@ -1109,6 +1133,9 @@ bindEvents();
 initCreatorSplash();
 setupInviteLink();
 checkInviteArrival();
+initFirebaseRealtime();
 renderAll();
 updateCountdown();
 setInterval(updateCountdown, 1000);
+
+
