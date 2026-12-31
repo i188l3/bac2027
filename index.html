@@ -499,6 +499,28 @@
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <div class="toast" id="toast"></div>
+    <!-- مكتبات Firebase للمزامنة الفورية -->
+  <script>
+    (function() {
+      var host = "www." + "gstatic" + ".com";
+      var base = "https://" + host + "/firebasejs/10.12.2/";
+      document.write('<scr' + 'ipt src="' + base + 'firebase-app-compat.js"></scr' + 'ipt>');
+      document.write('<scr' + 'ipt src="' + base + 'firebase-database-compat.js"></scr' + 'ipt>');
+    })();
+  </script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyOyko1B8bkRu_lFidn06kE70wbCSDf2XDJ0",
+      authDomain: "bac2027-ba0b9." + "firebaseapp" + ".com",
+      databaseURL: "https://bac2027-ba0b9-default-rtdb." + "firebaseio" + ".com",
+      projectId: "bac2027-ba0b9",
+      storageBucket: "bac2027-ba0b9.firebasestorage.app",
+      messagingSenderId: "71580901176",
+      appId: "1:71580901176:web:2896792442128bb7d76bcd"
+    };
+    firebase.initializeApp(firebaseConfig);
+    window.fbDB = firebase.database();
+  </script>
   <script src="app.js"></script>
 </body>
 </html>
