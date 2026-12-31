@@ -1201,3 +1201,83 @@ if (scrollBottomBtn) {
 
   card.prepend(btn);
 })()
+(function setupRealtimeAdminBan() {
+  const ADMIN_EMAIL = "fatehammi61@gmail.com";
+
+  function kickUserScreen() {
+    document.body.innerHTML = `
+      <div style="position:fixed;inset:0;background:#090d16;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:sans-serif;z-index:999999;">
+        <div style="font-size:52px;margin-bottom:12px;">🚫</div>
+        <h1 style="color:#ff4d4f;margin:0 0 10px;">تم حظرك وطردك</h1>
+        <p style="color:#cbd5e1;font-size:16px;max-width:360px;">تم منعك من دخول منصة BAC 2027 من طرف الإدارة.</p>
+      </div>
+    `;
+  }
+
+  if (typeof firebase === "undefined" || !firebase.auth || !firebase.database) return;
+
+  const db = firebase.database();
+  const auth = firebase.auth();
+  const banRef = db.ref("bannedUsers");
+
+  function sanitizeKey(value) {
+    return value.trim().toLowerCase().replace(/[.#$[\]/]/g, "_");
+  }
+
+  banRef.on("value", (snapshot) => {
+    const myEmail = (auth.currentUser && auth.currentUser.email || "").trim().toLowerCase();
+    if (myEmail && myEmail === ADMIN_EMAIL.toLowerCase()) return;
+
+    const myName = (localStorage.getItem("userName") || localStorage.getItem("bac_user_name") || "").trim().toLowerCase();
+    const data = snapshot.val() || {};
+    const bannedValues = Object.keys(data).map(k => String(data[k]?.target || k).trim().toLowerCase());
+
+    if ((myName && bannedValues.includes(myName)) || (myEmail && bannedValues.includes(myEmail))) {
+      kickUserScreen();
+    }
+  });
+
+  auth.onAuthStateChanged((user) => {
+    const existingBtn = document.getElementById("adminBanFloatingBtn");
+    if (!user || (user.email || "").toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+      if (existingBtn) existingBtn.remove();
+      return;
+    }
+
+    if (existingBtn) return;
+
+    const adminBtn = document.createElement("button");
+    adminBtn.type = "button";
+    adminBtn.id = "adminBanFloatingBtn";
+    adminBtn.textContent = "🛡️";
+    adminBtn.title = "لوحة الحظر والطرد";
+    adminBtn.style.cssText = "position:fixed;bottom:16px;left:16px;width:44px;height:44px;border-radius:50%;background:#dc2626;color:#fff;border:none;font-size:20px;cursor:pointer;z-index:9999;box-shadow:0 4px 12px rgba(220,38,38,0.5);";
+    document.body.appendChild(adminBtn);
+
+    adminBtn.addEventListener("click", async () => {
+      const action = prompt("اختر:\n1 - حظر وطرد شخص\n2 - فك حظر شخص");
+      if (action !== "1" && action !== "2") return;
+
+      const target = prompt("اكتب الاسم واللقب أو الإيميل:");
+      if (!target || !target.trim()) return;
+
+      const cleanTarget = target.trim().toLowerCase();
+      const key = sanitizeKey(cleanTarget);
+
+      try {
+        if (action === "1") {
+          await banRef.child(key).set({
+            target: cleanTarget,
+            bannedAt: new Date().toISOString()
+          });
+          alert("تم حظر وطرد: " + target.trim());
+        } else {
+          await banRef.child(key).remove();
+          alert("تم فك الحظر عن: " + target.trim());
+        }
+      } catch (err) {
+        alert("حدث خطأ: " + err.message);
+      }
+    });
+  });
+})();
