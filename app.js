@@ -1176,7 +1176,31 @@ if (scrollBottomBtn) {
   });
 }
 
+(function addOnboardingSkipBtn() {
+  const modal = document.getElementById("onboardingModal");
+  const form = document.getElementById("onboardingForm");
+  if (!modal || !form || document.getElementById("skipOnboardingBtn")) return;
 
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.id = "skipOnboardingBtn";
+  btn.className = "outline-btn sm";
+  btn.textContent = "تخطي والدخول ←";
+  btn.style.width = "100%";
+  btn.style.marginBottom = "8px";
+  btn.style.position = "sticky";
+  btn.style.top = "0";
+  btn.style.zIndex = "5";
+
+  btn.addEventListener("click", () => {
+    modal.classList.remove("show", "open");
+    modal.classList.add("hidden");
+    modal.style.display = "none";
+    if (typeof showToast === "function") showToast("تم الدخول مؤقتاً، يمكنك إكمال بياناتك لاحقاً");
+  });
+
+  form.prepend(btn);
+})();
 (function addSplashEnterBtn() {
   const splash = document.getElementById("creatorSplash");
   if (!splash || document.getElementById("skipSplashBtn")) return;
@@ -1200,252 +1224,4 @@ if (scrollBottomBtn) {
   });
 
   card.prepend(btn);
-})();
-;(function setupRealtimeAdminBan() {
-  const ADMIN_EMAIL = "fatehammi61@gmail.com";
-
-  function kickUserScreen() {
-    document.body.innerHTML = `
-      <div style="position:fixed;inset:0;background:#090d16;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:sans-serif;z-index:999999;">
-        <div style="font-size:52px;margin-bottom:12px;">🚫</div>
-        <h1 style="color:#ff4d4f;margin:0 0 10px;">تم حظرك وطردك</h1>
-        <p style="color:#cbd5e1;font-size:16px;max-width:360px;">تم منعك من دخول منصة BAC 2027 من طرف الإدارة.</p>
-      </div>
-    `;
-  }
-
-  if (typeof firebase === "undefined" || !firebase.auth || !firebase.database) return;
-
-  const db = firebase.database();
-  const auth = firebase.auth();
-  const banRef = db.ref("bannedUsers");
-
-  function sanitizeKey(value) {
-    return value.trim().toLowerCase().replace(/[.#$[\]/]/g, "_");
-  }
-
-  banRef.on("value", (snapshot) => {
-    const myEmail = (auth.currentUser && auth.currentUser.email || "").trim().toLowerCase();
-    if (myEmail && myEmail === ADMIN_EMAIL.toLowerCase()) return;
-
-    const myName = (localStorage.getItem("userName") || localStorage.getItem("bac_user_name") || "").trim().toLowerCase();
-    const data = snapshot.val() || {};
-    const bannedValues = Object.keys(data).map(k => String(data[k]?.target || k).trim().toLowerCase());
-
-    if ((myName && bannedValues.includes(myName)) || (myEmail && bannedValues.includes(myEmail))) {
-      kickUserScreen();
-    }
-  });
-
-  auth.onAuthStateChanged((user) => {
-    const existingBtn = document.getElementById("adminBanFloatingBtn");
-    if (!user || (user.email || "").toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
-      if (existingBtn) existingBtn.remove();
-      return;
-    }
-
-    if (existingBtn) return;
-
-    const adminBtn = document.createElement("button");
-    adminBtn.type = "button";
-    adminBtn.id = "adminBanFloatingBtn";
-    adminBtn.textContent = "🛡️";
-    adminBtn.title = "لوحة الحظر والطرد";
-    adminBtn.style.cssText = "position:fixed;bottom:16px;left:16px;width:44px;height:44px;border-radius:50%;background:#dc2626;color:#fff;border:none;font-size:20px;cursor:pointer;z-index:9999;box-shadow:0 4px 12px rgba(220,38,38,0.5);";
-    document.body.appendChild(adminBtn);
-
-    adminBtn.addEventListener("click", async () => {
-      const action = prompt("اختر:\n1 - حظر وطرد شخص\n2 - فك حظر شخص");
-      if (action !== "1" && action !== "2") return;
-
-      const target = prompt("اكتب الاسم واللقب أو الإيميل:");
-      if (!target || !target.trim()) return;
-
-      const cleanTarget = target.trim().toLowerCase();
-      const key = sanitizeKey(cleanTarget);
-
-      try {
-        if (action === "1") {
-          await banRef.child(key).set({
-            target: cleanTarget,
-            bannedAt: new Date().toISOString()
-          });
-          alert("تم حظر وطرد: " + target.trim());
-        } else {
-          await banRef.child(key).remove();
-          alert("تم فك الحظر عن: " + target.trim());
-        }
-      } catch (err) {
-        alert("حدث خطأ: " + err.message);
-      }
-    });
-  });
-})();
-(function addUserSwitchAccountBtn() {
-  const ADMIN_EMAIL = "fatehammi61@gmail.com";
-  if (document.getElementById("userLogoutHomeBtn")) return;
-
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.id = "userLogoutHomeBtn";
-  btn.textContent = "خروج";
-  btn.title = "الخروج من الحساب الحالي أو تبديله";
-  btn.style.cssText =
-    "position:fixed;top:12px;left:12px;padding:6px 12px;border-radius:999px;background:#0f172a;color:#f8fafc;border:1px solid rgba(255,255,255,0.22);font-size:13px;font-weight:700;cursor:pointer;z-index:9998;box-shadow:0 4px 12px rgba(0,0,0,0.35);";
-
-  const header = document.querySelector("header, .topbar, .navbar, .app-header");
-  if (header) {
-    btn.style.position = "static";
-    btn.style.marginInlineStart = "8px";
-    header.appendChild(btn);
-  } else {
-    document.body.appendChild(btn);
-  }
-
-  function clearLocalUserSession() {
-    const keysToRemove = [];
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (!k) continue;
-      if (
-        k === "userName" ||
-        k === "bac_user_name" ||
-        k.toLowerCase().includes("user") ||
-        k.toLowerCase().includes("profile") ||
-        k.toLowerCase().includes("session")
-      ) {
-        keysToRemove.push(k);
-      }
-    }
-    keysToRemove.forEach((k) => localStorage.removeItem(k));
-    sessionStorage.clear();
-  }
-
-  btn.addEventListener("click", async () => {
-    if (!confirm("هل تريد الخروج من الحساب الحالي والدخول بحساب آخر؟")) return;
-
-    try {
-      clearLocalUserSession();
-
-      if (typeof firebase !== "undefined" && firebase.auth) {
-        const current = firebase.auth().currentUser;
-        const email = (current && current.email || "").toLowerCase();
-        if (current && email !== ADMIN_EMAIL.toLowerCase()) {
-          await firebase.auth().signOut();
-        }
-      }
-    } catch (err) {
-      console.warn("Logout warning:", err);
-    }
-
-    location.reload();
-  });
-})();
-  const ADMIN_EMAIL = "fatehammi61@gmail.com";
-  if (typeof firebase === "undefined" || !firebase.auth) return;
-
-  const auth = firebase.auth();
-
-  const loginBtn = document.createElement("button");
-  loginBtn.type = "button";
-  loginBtn.id = "adminGoogleLoginBtn";
-  loginBtn.textContent = "🔑";
-  loginBtn.title = "دخول الأدمن عبر Google";
-  loginBtn.style.cssText =
-    "position:fixed;bottom:16px;right:16px;width:44px;height:44px;border-radius:50%;background:#1e293b;color:#fff;border:1px solid rgba(255,255,255,0.25);font-size:20px;cursor:pointer;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.4);";
-  document.body.appendChild(loginBtn);
-
-  auth.onAuthStateChanged((user) => {
-    if (user && (user.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
-      loginBtn.style.background = "#16a34a";
-      loginBtn.title = "مسجل كأدمن: " + user.email;
-    } else {
-      loginBtn.style.background = "#1e293b";
-      loginBtn.title = "دخول الأدمن عبر Google";
-    }
-  });
-
-  loginBtn.addEventListener("click", async () => {
-    try {
-      const current = auth.currentUser;
-      if (current && (current.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
-        const wantLogout = confirm("أنت مسجل كأدمن (" + current.email + "). هل تريد تسجيل الخروج؟");
-        if (wantLogout) await auth.signOut();
-        return;
-      }
-
-      const provider = new firebase.auth.GoogleAuthProvider();
-      provider.setCustomParameters({ login_hint: ADMIN_EMAIL });
-      const res = await auth.signInWithPopup(provider);
-
-      if ((res.user?.email || "").toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
-        alert("هذا الحساب ليس حساب الأدمن. سيتم تسجيل الخروج.");
-        await auth.signOut();
-      }
-    } catch (err) {
-      alert("تعذر تسجيل الدخول: " + err.message);
-    }
-  });
-})();
-;(function addAdminGoogleLoginBtn() {
-  const ADMIN_EMAIL = "fatehammi61@gmail.com";
-  if (typeof firebase === "undefined" || !firebase.auth) return;
-
-  const auth = firebase.auth();
-
-  const loginBtn = document.createElement("button");
-  loginBtn.type = "button";
-  loginBtn.id = "adminGoogleLoginBtn";
-  loginBtn.textContent = "🔑";
-  loginBtn.title = "دخول الأدمن عبر Google";
-  loginBtn.style.cssText =
-    "position:fixed;bottom:16px;right:16px;width:44px;height:44px;border-radius:50%;background:#1e293b;color:#fff;border:1px solid rgba(255,255,255,0.25);font-size:20px;cursor:pointer;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.4);";
-  document.body.appendChild(loginBtn);
-
-  const logoutBtn = document.createElement("button");
-  logoutBtn.type = "button";
-  logoutBtn.id = "adminGoogleLogoutBtn";
-  logoutBtn.textContent = "🚪";
-  logoutBtn.title = "تسجيل خروج الأدمن";
-  logoutBtn.style.cssText =
-    "position:fixed;bottom:16px;right:68px;width:44px;height:44px;border-radius:50%;background:#334155;color:#fff;border:1px solid rgba(255,255,255,0.25);font-size:18px;cursor:pointer;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.4);display:none;";
-  document.body.appendChild(logoutBtn);
-
-  auth.onAuthStateChanged((user) => {
-    const isAdmin = user && (user.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
-    loginBtn.style.background = isAdmin ? "#16a34a" : "#1e293b";
-    loginBtn.title = isAdmin ? "مسجل كأدمن: " + user.email : "دخول الأدمن عبر Google";
-    logoutBtn.style.display = isAdmin ? "block" : "none";
-  });
-
-  loginBtn.addEventListener("click", async () => {
-    try {
-      const current = auth.currentUser;
-      if (current && (current.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
-        alert("أنت مسجل كأدمن: " + current.email);
-        return;
-      }
-
-      const provider = new firebase.auth.GoogleAuthProvider();
-      provider.setCustomParameters({ login_hint: ADMIN_EMAIL });
-      const res = await auth.signInWithPopup(provider);
-
-      if ((res.user?.email || "").toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
-        alert("هذا الحساب ليس حساب الأدمن. سيتم تسجيل الخروج.");
-        await auth.signOut();
-      }
-    } catch (err) {
-      alert("تعذر تسجيل الدخول: " + err.message);
-    }
-  });
-
-  logoutBtn.addEventListener("click", async () => {
-    try {
-      if (!confirm("هل تريد تسجيل الخروج من حساب الأدمن؟")) return;
-      await auth.signOut();
-      alert("تم تسجيل الخروج بنجاح.");
-    } catch (err) {
-      alert("تعذر تسجيل الخروج: " + err.message);
-    }
-  });
-})();
+})()
