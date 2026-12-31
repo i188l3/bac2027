@@ -1137,5 +1137,33 @@ initFirebaseRealtime();
 renderAll();
 updateCountdown();
 setInterval(updateCountdown, 1000);
+const scrollTopBtn = document.getElementById("scrollTopBtn");
+const scrollBottomBtn = document.getElementById("scrollBottomBtn");
 
+function getScrollTarget() {
+  const splash = document.getElementById("creatorSplash");
+  if (splash && getComputedStyle(splash).display !== "none" && !splash.classList.contains("hidden")) {
+    const card = splash.querySelector(".splash-card");
+    if (card && card.scrollHeight > card.clientHeight) return card;
+  }
+  const openModalBody = document.querySelector(".modal-backdrop.show .modal-body, .modal-backdrop.open .modal-body");
+  if (openModalBody && openModalBody.scrollHeight > openModalBody.clientHeight) return openModalBody;
+  return window;
+}
+
+if (scrollTopBtn) {
+  scrollTopBtn.addEventListener("click", () => {
+    const target = getScrollTarget();
+    if (target === window) window.scrollTo({ top: 0, behavior: "smooth" });
+    else target.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+if (scrollBottomBtn) {
+  scrollBottomBtn.addEventListener("click", () => {
+    const target = getScrollTarget();
+    if (target === window) window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+    else target.scrollTo({ top: target.scrollHeight, behavior: "smooth" });
+  });
+}
 
