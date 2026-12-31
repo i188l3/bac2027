@@ -1201,3 +1201,27 @@ if (scrollBottomBtn) {
 
   form.prepend(btn);
 })();
+(function addSplashEnterBtn() {
+  const splash = document.getElementById("creatorSplash");
+  if (!splash || document.getElementById("skipSplashBtn")) return;
+
+  const card = splash.querySelector(".splash-card") || splash;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.id = "skipSplashBtn";
+  btn.className = "outline-btn sm";
+  btn.textContent = "تخطي والدخول ←";
+  btn.style.width = "100%";
+  btn.style.marginBottom = "10px";
+  btn.style.position = "sticky";
+  btn.style.top = "0";
+  btn.style.zIndex = "10";
+
+  btn.addEventListener("click", () => {
+    splash.classList.add("hidden");
+    splash.classList.remove("show", "open");
+    splash.style.display = "none";
+  });
+
+  card.prepend(btn);
+})()
