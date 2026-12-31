@@ -1201,7 +1201,7 @@ if (scrollBottomBtn) {
 
   card.prepend(btn);
 })();
-(function setupRealtimeAdminBan() {
+;(function setupRealtimeAdminBan() {
   const ADMIN_EMAIL = "fatehammi61@gmail.com";
 
   function kickUserScreen() {
