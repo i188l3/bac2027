@@ -269,20 +269,33 @@ function initFirebaseRealtime() {
   if (!window.fbDB) return;
 
   window.fbDB.ref("bac2027/members").on("value", (snapshot) => {
-    const data = snapshot.val() || {};
-    Object.values(data).forEach((item) => {
-      if (!item || !item.name) return;
-      if (!state.members.includes(item.name)) {
-        state.members.push(item.name);
-      }
-      if (item.name !== state.activeMember) {
-        state.progress[item.name] = item.progress || {};
-      }
-    });
-    saveState();
-    renderMemberSelect();
-    renderLeaderboard();
+   const data = snapshot.val() || {};
+  const currentName =
+    (window.fbAuth && window.fbAuth.currentUser && (window.fbAuth.currentUser.displayName || window.fbAuth.currentUser.email)) ||
+    state.activeMember ||
+    "أنا";
+
+  state.activeMember = currentName;
+  state.members = [currentName];
+
+  Object.values(data).forEach((item) => {
+    if (!item || !item.name) return;
+    if (item.name === currentName) {
+      state.progress[item.name] = item.progress || {};
+    }
   });
+
+  saveState();
+  renderMemberSelect();
+  renderLeaderboard();
+
+  const memberSelect = document.querySelector("#memberSelect, .member-select, select[name='member']");
+  if (memberSelect) {
+    memberSelect.value = currentName;
+    memberSelect.disabled = true;
+    memberSelect.style.pointerEvents = "none";
+  }
+});
 
   window.fbDB.ref("bac2027/chat").limitToLast(100).on("value", (snapshot) => {
     const data = snapshot.val();
