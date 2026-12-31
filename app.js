@@ -1281,3 +1281,50 @@ if (scrollBottomBtn) {
     });
   });
 })();
+(function addAdminGoogleLoginBtn() {
+  const ADMIN_EMAIL = "fatehammi61@gmail.com";
+  if (typeof firebase === "undefined" || !firebase.auth) return;
+
+  const auth = firebase.auth();
+
+  const loginBtn = document.createElement("button");
+  loginBtn.type = "button";
+  loginBtn.id = "adminGoogleLoginBtn";
+  loginBtn.textContent = "🔑";
+  loginBtn.title = "دخول الأدمن عبر Google";
+  loginBtn.style.cssText =
+    "position:fixed;bottom:16px;right:16px;width:44px;height:44px;border-radius:50%;background:#1e293b;color:#fff;border:1px solid rgba(255,255,255,0.25);font-size:20px;cursor:pointer;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.4);";
+  document.body.appendChild(loginBtn);
+
+  auth.onAuthStateChanged((user) => {
+    if (user && (user.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+      loginBtn.style.background = "#16a34a";
+      loginBtn.title = "مسجل كأدمن: " + user.email;
+    } else {
+      loginBtn.style.background = "#1e293b";
+      loginBtn.title = "دخول الأدمن عبر Google";
+    }
+  });
+
+  loginBtn.addEventListener("click", async () => {
+    try {
+      const current = auth.currentUser;
+      if (current && (current.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+        const wantLogout = confirm("أنت مسجل كأدمن (" + current.email + "). هل تريد تسجيل الخروج؟");
+        if (wantLogout) await auth.signOut();
+        return;
+      }
+
+      const provider = new firebase.auth.GoogleAuthProvider();
+      provider.setCustomParameters({ login_hint: ADMIN_EMAIL });
+      const res = await auth.signInWithPopup(provider);
+
+      if ((res.user?.email || "").toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+        alert("هذا الحساب ليس حساب الأدمن. سيتم تسجيل الخروج.");
+        await auth.signOut();
+      }
+    } catch (err) {
+      alert("تعذر تسجيل الدخول: " + err.message);
+    }
+  });
+})();
