@@ -1281,7 +1281,66 @@ if (scrollBottomBtn) {
     });
   });
 })();
-(function addAdminGoogleLoginBtn() {
+(function addAdminGoogleLoginBtn() ;(function addUserSwitchAccountBtn() {
+  const ADMIN_EMAIL = "fatehammi61@gmail.com";
+  if (document.getElementById("userLogoutHomeBtn")) return;
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.id = "userLogoutHomeBtn";
+  btn.textContent = "خروج";
+  btn.title = "الخروج من الحساب الحالي أو تبديله";
+  btn.style.cssText =
+    "position:fixed;top:12px;left:12px;padding:6px 12px;border-radius:999px;background:#0f172a;color:#f8fafc;border:1px solid rgba(255,255,255,0.22);font-size:13px;font-weight:700;cursor:pointer;z-index:9998;box-shadow:0 4px 12px rgba(0,0,0,0.35);";
+
+  const header = document.querySelector("header, .topbar, .navbar, .app-header");
+  if (header) {
+    btn.style.position = "static";
+    btn.style.marginInlineStart = "8px";
+    header.appendChild(btn);
+  } else {
+    document.body.appendChild(btn);
+  }
+
+  function clearLocalUserSession() {
+    const keysToRemove = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k) continue;
+      if (
+        k === "userName" ||
+        k === "bac_user_name" ||
+        k.toLowerCase().includes("user") ||
+        k.toLowerCase().includes("profile") ||
+        k.toLowerCase().includes("session")
+      ) {
+        keysToRemove.push(k);
+      }
+    }
+    keysToRemove.forEach((k) => localStorage.removeItem(k));
+    sessionStorage.clear();
+  }
+
+  btn.addEventListener("click", async () => {
+    if (!confirm("هل تريد الخروج من الحساب الحالي والدخول بحساب آخر؟")) return;
+
+    try {
+      clearLocalUserSession();
+
+      if (typeof firebase !== "undefined" && firebase.auth) {
+        const current = firebase.auth().currentUser;
+        const email = (current && current.email || "").toLowerCase();
+        if (current && email !== ADMIN_EMAIL.toLowerCase()) {
+          await firebase.auth().signOut();
+        }
+      }
+    } catch (err) {
+      console.warn("Logout warning:", err);
+    }
+
+    location.reload();
+  });
+})();
   const ADMIN_EMAIL = "fatehammi61@gmail.com";
   if (typeof firebase === "undefined" || !firebase.auth) return;
 
