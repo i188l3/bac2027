@@ -1146,8 +1146,39 @@ function getScrollTarget() {
     const card = splash.querySelector(".splash-card");
     if (card && card.scrollHeight > card.clientHeight) return card;
   }
-  const openModalBody = document.querySelector(".modal-backdrop.show .modal-body, .modal-backdrop.open .modal-body");
-  if (openModalBody && openModalBody.scrollHeight > openModalBody.clientHeight) return openModalBody;
+
+  const modals = Array.from(document.querySelectorAll(".modal-backdrop"));
+  for (const m of modals) {
+    const st = getComputedStyle(m);
+    if (st.display !== "none" && st.opacity !== "0" && !m.classList.contains("hidden")) {
+      const body = m.querySelector(".modal-body");
+      const card = m.querySelector(".modal-card");
+      if (body && body.scrollHeight > body.clientHeight) return body;
+      if (card && card.scrollHeight > card.clientHeight) return card;
+    }
+  }(function addOnboardingSkipBtn() {
+  const modal = document.getElementById("onboardingModal");
+  const form = document.getElementById("onboardingForm");
+  if (!modal || !form || document.getElementById("skipOnboardingBtn")) return;
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.id = "skipOnboardingBtn";
+  btn.className = "outline-btn sm";
+  btn.textContent = "تخطي والدخول ←";
+  btn.style.marginTop = "6px";
+
+  btn.addEventListener("click", () => {
+    modal.classList.remove("show", "open");
+    modal.classList.add("hidden");
+    modal.style.display = "none";
+    if (typeof showToast === "function") showToast("تم الدخول مؤقتاً، يمكنك إكمال بياناتك لاحقاً");
+  });
+
+  const actions = form.querySelector(".modal-actions");
+  if (actions) actions.prepend(btn);
+  else form.appendChild(btn);
+})();
   return window;
 }
 
