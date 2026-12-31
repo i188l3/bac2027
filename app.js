@@ -1274,3 +1274,46 @@ const WEEKLY_COURSES = [
   { bio: "محاكاة رسمية: حل باك 2024 (م1 و م2) بالتوقيت", math: "محاكاة رسمية: حل باك 2022 (م1 و م2) بالتوقيت", phy: "محاكاة رسمية: حل باك 2024 (م1 و م2) بالتوقيت", isl: "مراجعة الآيات والأحاديث المستشهد بها", arb: "منهجية الإجابة النموذجية لتفادي ضياع النقاط", hist: "حل باك 2026 في الاجتماعيات بالتوقيت", fr: "مراجعة الأخطاء الشائعة في الفرنسية", en: "مراجعة الأخطاء الشائعة في الإنجليزية", philo: "حل باك 2026 في الفلسفة بالتوقيت" },
   { bio: "محاكاة رسمية: حل باك 2025 (م1 و م2) بالتوقيت", math: "محاكاة رسمية: حل باك 2023 (م1 و م2) بالتوقيت", phy: "محاكاة رسمية: حل باك 2025 (م1 و م2) بالتوقيت", isl: "استخراج الأحكام والفوائد من البكالوريات", arb: "تطبيقات مكثفة في البناء اللغوي", hist: "مراجعة المصطلحات والتواريخ والخرائط", fr: "تدريب سريع على التلخيص في 20 دقيقة", en: "تدريب سريع على الفقرة في 20 دقيقة", philo: "مراجعة الحجج والأقوال الفلسفية" },
   { bio: "محاكاة نهائية: حل باك 2026 (م1 و م2) بالتوقيت", math: "محاكاة نهائية: حل باك 2024 و 2025 بالتوقيت", phy: "محاكاة نهائية: حل باك 2026 (م1 و م2) بالتوقيت", isl: "مراجعة المخططات الذهنية لدروس الشريعة", arb: "قراءة ملخصات الأدب والبلاغة والقواعد", hist: "استرجاع التواريخ والشخصيات بصوت مرتفع", fr: "قراءة نماذج المقدمات والخاتمات", en: "قراءة نماذج المقدمات والخاتمات", philo: "مراجعة خطوات كل منهجية وتوسعة الأفكار" },
+  { bio: "أسبوع البكالوريا: مراجعة خفيفة للملخصات فقط", math: "أسبوع البكالوريا: تصفح ملخص القوانين بهدوء", phy: "أسبوع البكالوريا: تصفح بطاقات القوانين فقط", isl: "تحضير الاستدعاء، بطاقة التعريف والأقلام", arb: "النوم الكافي والمبكر ليلة كل امتحان", hist: "التركيز على امتحان كل يوم بيومه فقط", fr: "قراءة الأسئلة بتأنٍ واستغلال الوقت", en: "الثقة في النفس وفي مجهودك طوال السنة", philo: "بالتوفيق والنجاح بامتياز في باك 2027!" }
+];
+
+(function () {
+  if (typeof applyAutoWeeklyDates !== "function" || typeof plan === "undefined") return;
+  const origApply = applyAutoWeeklyDates;
+  applyAutoWeeklyDates = function () {
+    origApply();
+    const wNum = typeof getActiveWeekNumber === "function" ? getActiveWeekNumber() : 1;
+    const idx = Math.max(0, Math.min(wNum - 1, WEEKLY_COURSES.length - 1));
+    const c = WEEKLY_COURSES[idx];
+    const pfx = `w${idx + 1}_`;
+    const sel = document.getElementById("weekSelect");
+    if (sel && sel.options.length !== WEEKLY_COURSES.length) {
+      sel.innerHTML = WEEKLY_COURSES.map((_, i) => `<option value="${i + 1}">الأسبوع ${i + 1}</option>`).join("");
+      sel.value = String(wNum);
+    }
+    const mapData = [
+      { m: c.bio, s: c.isl },
+      { m: c.math, s: c.arb },
+      { m: c.phy, s: c.hist },
+      { m: c.bio, s: c.fr },
+      { m: c.math, s: c.en },
+      { m: c.phy, s: c.philo },
+      { m: `مراجعة شاملة للأسبوع ${idx + 1}: ${c.bio}`, s: `استرجاع حفظ الأسبوع ${idx + 1}: ${c.isl}` }
+    ];
+    plan.forEach((dayObj, dIdx) => {
+      const item = mapData[dIdx] || mapData[0];
+      if (dayObj.mainTasks && dayObj.mainTasks[0]) {
+        dayObj.mainTasks[0].title = item.m;
+        dayObj.mainTasks.forEach((t, ti) => { t.id = `${pfx}d${dIdx + 1}m${ti + 1}`; });
+      }
+      if (dayObj.subTasks && dayObj.subTasks[0]) {
+        dayObj.subTasks[0].title = item.s;
+        dayObj.subTasks.forEach((t, ti) => { t.id = `${pfx}d${dIdx + 1}s${ti + 1}`; });
+      }
+    });
+  };
+  applyAutoWeeklyDates();
+  if (typeof renderTabs === "function") renderTabs();
+  if (typeof renderTasks === "function") renderTasks();
+  if (typeof renderStats === "function") renderStats();
+})();
