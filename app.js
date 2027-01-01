@@ -5,105 +5,96 @@ const BRANCH_DATA = {
   "علوم تجريبية": {
     label: "علوم تجريبية",
     goals: [
-      { title: "المواد الأساسية (معامل 16 إجمالاً)", desc: "علوم الطبيعة (6)، الرياضيات (5)، العلوم الفيزيائية (5)" },
-      { title: "المواد الأدبية واللغات (معامل 9)", desc: "الأدب العربي (3)، الفرنسية (2)، الإنجليزية (2)، الفلسفة (2)" },
-      { title: "مواد الحفظ والفهم (معامل 4)", desc: "التاريخ والجغرافيا (2)، العلوم الإسلامية (2)" }
+      { title: "علوم الطبيعة والحياة (معامل 6)", desc: "ضبط المنهجية العلمية + تركيب البروتين والإنزيمات والمناعة" },
+      { title: "الرياضيات (معامل 5)", desc: "إتقان الدوال العددية، اللوغاريتمية والأسية، المتتاليات والاحتمالات" },
+      { title: "العلوم الفيزيائية (معامل 5)", desc: "المتابعة الزمنية، التحولات النووية، الكهرباء والميكانيك" }
     ],
     teachers: [
-      { subject: "main", label: "علوم الطبيعة (م 6)", teacher: "الأستاذ شاوش", topic: "دروس وتمارين العلوم التجريبية", query: "الأستاذ شاوش علوم طبيعية بكالوريا الجزائر" },
-      { subject: "main", label: "علوم الطبيعة (م 6)", teacher: "الأستاذة كتفي شريف", topic: "تركيب البروتين والمنهجية", query: "الأستاذة كتفي شريف علوم طبيعية بكالوريا" },
-      { subject: "main", label: "الرياضيات (م 5)", teacher: "الأستاذ نور الدين", topic: "الدوال والنهايات والاحتمالات", query: "نور الدين رياضيات بكالوريا النهايات" },
-      { subject: "main", label: "الفيزياء (م 5)", teacher: "الأستاذ عبد اللطيف", topic: "دروس الفيزياء والتمارين المحلولة", query: "الأستاذ عبد اللطيف فيزياء بكالوريا الجزائر" },
-      { subject: "other", label: "اللغة العربية (م 3)", teacher: "الأستاذ حيقون أسامة", topic: "البناء الفكري واللغوي", query: "الأستاذ حيقون لغة عربية بكالوريا" },
-      { subject: "other", label: "الاجتماعيات (م 2)", teacher: "الأستاذ بورنان", topic: "التاريخ والجغرافيا", query: "بورنان تاريخ وجغرافيا بكالوريا" },
-      { subject: "other", label: "العلوم الإسلامية (م 2)", teacher: "الأستاذة بوسعادي", topic: "دروس وملخصات الشريعة", query: "الأستاذة بوسعادي علوم إسلامية بكالوريا" },
-      { subject: "other", label: "الفلسفة (م 2)", teacher: "الأستاذ خليل سعيداني", topic: "منهجية المقالة الفلسفية", query: "خليل سعيداني فلسفة بكالوريا" },
-      { subject: "other", label: "اللغة الفرنسية (م 2)", teacher: "الأستاذ منصوري", topic: "قواعد ومنهجية النص", query: "الأستاذ منصوري فرنسية بكالوريا الجزائر" },
-      { subject: "other", label: "اللغة الإنجليزية (م 2)", teacher: "الأستاذ ناصري", topic: "قواعد ومواضيع الإنجليزية", query: "الأستاذ ناصري إنجليزية بكالوريا الجزائر" }
+      { subject: "main", label: "علوم الطبيعة", teacher: "الأستاذ شاوش", topic: "دروس وتمارين العلوم التجريبية", query: "الأستاذ شاوش علوم طبيعية بكالوريا الجزائر" },
+      { subject: "main", label: "علوم الطبيعة", teacher: "الأستاذة كتفي شريف", topic: "تركيب البروتين والمنهجية", query: "الأستاذة كتفي شريف علوم طبيعية بكالوريا" },
+      { subject: "main", label: "الرياضيات", teacher: "الأستاذ نور الدين", topic: "الدوال والنهايات والاحتمالات", query: "نور الدين رياضيات بكالوريا النهايات" },
+      { subject: "main", label: "الفيزياء", teacher: "الأستاذ عبد اللطيف", topic: "دروس الفيزياء والتمارين المحلولة", query: "الأستاذ عبد اللطيف فيزياء بكالوريا الجزائر" },
+      { subject: "other", label: "الاجتماعيات", teacher: "الأستاذ بورنان", topic: "التاريخ والجغرافيا", query: "بورنان تاريخ وجغرافيا بكالوريا" },
+      { subject: "other", label: "الفلسفة", teacher: "الأستاذ خليل سعيداني", topic: "منهجية المقالة الفلسفية", query: "خليل سعيداني فلسفة بكالوريا" }
     ]
   },
   "رياضيات": {
     label: "رياضيات",
     goals: [
-      { title: "المواد الأساسية (معامل 13)", desc: "الرياضيات (7)، العلوم الفيزيائية (6)" },
-      { title: "اللغات والأدب والفلسفة (معامل 9)", desc: "الأدب العربي (3)، الفرنسية (2)، الإنجليزية (2)، الفلسفة (2)" },
-      { title: "العلوم والاجتماعيات والشريعة (معامل 6)", desc: "علوم الطبيعة (2)، التاريخ والجغرافيا (2)، العلوم الإسلامية (2)" }
+      { title: "الرياضيات (معامل 7)", desc: "تعمّق في التحليل، الأعداد المركبة، الحسابيات والهندسة في الفضاء" },
+      { title: "العلوم الفيزيائية (معامل 6)", desc: "إتقان جميع الوحدات بتمارين عالية المستوى" },
+      { title: "علوم الطبيعة والحياة (معامل 2)", desc: "مراجعة مركّزة للوحدات الأساسية لضمان نقاط إضافية" }
     ],
     teachers: [
-      { subject: "main", label: "الرياضيات (م 7)", teacher: "الأستاذ نور الدين", topic: "شعبة رياضيات — تمارين متقدمة", query: "نور الدين رياضيات شعبة رياضيات بكالوريا" },
-      { subject: "main", label: "الرياضيات (م 7)", teacher: "الأستاذ جوفر", topic: "الدوال والمتتاليات والحسابيات", query: "جوفر رياضيات بكالوريا الجزائر" },
-      { subject: "main", label: "الفيزياء (م 6)", teacher: "الأستاذ زيرق", topic: "فيزياء شعبة رياضيات", query: "زيرق فيزياء بكالوريا الجزائر" },
-      { subject: "main", label: "الفيزياء (م 6)", teacher: "الأستاذ عبد اللطيف", topic: "ميكانيك وكهرباء ونووي", query: "الأستاذ عبد اللطيف فيزياء بكالوريا" },
-      { subject: "other", label: "اللغة العربية (م 3)", teacher: "الأستاذ حيقون أسامة", topic: "البناء الفكري واللغوي", query: "الأستاذ حيقون لغة عربية بكالوريا" },
-      { subject: "other", label: "علوم الطبيعة (م 2)", teacher: "الأستاذ شاوش", topic: "ملخصات العلوم لشعبة رياضيات", query: "الأستاذ شاوش علوم طبيعية بكالوريا" },
-      { subject: "other", label: "الاجتماعيات (م 2)", teacher: "الأستاذ بورنان", topic: "تواريخ ومصطلحات", query: "بورنان تاريخ وجغرافيا بكالوريا" },
-      { subject: "other", label: "العلوم الإسلامية (م 2)", teacher: "الأستاذ شمس الدين", topic: "دروس التربية الإسلامية", query: "الأستاذ شمس الدين تربية إسلامية بكالوريا" },
-      { subject: "other", label: "الفلسفة (م 2)", teacher: "الأستاذ بن الشيخ", topic: "مقالات فلسفة للشعب العلمية", query: "الأستاذ بن الشيخ فلسفة بكالوريا" },
-      { subject: "other", label: "الفرنسية والإنجليزية (م 2+2)", teacher: "الأستاذ ناصري & منصوري", topic: "دروس اللغات الأجنبية", query: "الأستاذ ناصري إنجليزية بكالوريا الجزائر" }
+      { subject: "main", label: "الرياضيات", teacher: "الأستاذ نور الدين", topic: "شعبة رياضيات — تمارين متقدمة", query: "نور الدين رياضيات شعبة رياضيات بكالوريا" },
+      { subject: "main", label: "الرياضيات", teacher: "الأستاذ جوفر", topic: "الدوال والمتتاليات والحسابيات", query: "جوفر رياضيات بكالوريا الجزائر" },
+      { subject: "main", label: "الفيزياء", teacher: "الأستاذ زيرق", topic: "فيزياء شعبة رياضيات", query: "زيرق فيزياء بكالوريا الجزائر" },
+      { subject: "main", label: "الفيزياء", teacher: "الأستاذ عبد اللطيف", topic: "ميكانيك وكهرباء ونووي", query: "الأستاذ عبد اللطيف فيزياء بكالوريا" },
+      { subject: "other", label: "الاجتماعيات", teacher: "الأستاذ بورنان", topic: "تواريخ ومصطلحات", query: "بورنان تاريخ وجغرافيا بكالوريا" },
+      { subject: "other", label: "الفلسفة", teacher: "الأستاذ بن الشيخ", topic: "مقالات فلسفة للشعب العلمية", query: "الأستاذ بن الشيخ فلسفة بكالوريا" }
     ]
   },
   "تقني رياضي": {
     label: "تقني رياضي",
     goals: [
-      { title: "المواد الأساسية (معامل 19)", desc: "التكنولوجيا (7)، الرياضيات (6)، العلوم الفيزيائية (6)" },
-      { title: "الأدب واللغات والفلسفة (معامل 9)", desc: "الأدب العربي (3)، الفرنسية (2)، الإنجليزية (2)، الفلسفة (2)" },
-      { title: "الاجتماعيات والشريعة (معامل 4)", desc: "التاريخ والجغرافيا (2)، العلوم الإسلامية (2)" }
+      { title: "التكنولوجيا (معامل 7)", desc: "إتقان التخصص (مدني، كهربائي، ميكانيكي، طرائق) مع حل البكالوريات" },
+      { title: "الرياضيات (معامل 6)", desc: "التركيز على الدوال، المتتاليات، الأعداد المركبة والاحتمالات" },
+      { title: "العلوم الفيزيائية (معامل 6)", desc: "تثبيت القوانين الأساسية والتدريب على التمارين النموذجية" }
     ],
     teachers: [
-      { subject: "main", label: "التكنولوجيا (م 7)", teacher: "تخصص تقني رياضي", topic: "مراجعة شاملة لهندسة التخصص", query: "بكالوريا الجزائر تقني رياضي مراجعة شاملة" },
-      { subject: "main", label: "الرياضيات (م 6)", teacher: "الأستاذ نور الدين", topic: "دروس الرياضيات للتقني الرياضي", query: "نور الدين رياضيات تقني رياضي بكالوريا" },
-      { subject: "main", label: "الفيزياء (م 6)", teacher: "الأستاذ زيرق", topic: "الفيزياء للشعب التقنية", query: "زيرق فيزياء تقني رياضي بكالوريا" },
-      { subject: "other", label: "اللغة العربية (م 3)", teacher: "الأستاذ حيقون", topic: "البناء اللغوي والفكري", query: "الأستاذ حيقون لغة عربية بكالوريا" },
-      { subject: "other", label: "الاجتماعيات (م 2)", teacher: "الأستاذ بورنان", topic: "تاريخ وجغرافيا", query: "بورنان تاريخ وجغرافيا بكالوريا" },
-      { subject: "other", label: "العلوم الإسلامية (م 2)", teacher: "الأستاذة بوسعادي", topic: "دروس العلوم الإسلامية", query: "الأستاذة بوسعادي علوم إسلامية بكالوريا" },
-      { subject: "other", label: "الفلسفة (م 2)", teacher: "الأستاذ خليل سعيداني", topic: "مقالات فلسفة للشعب العلمية", query: "خليل سعيداني فلسفة بكالوريا" },
-      { subject: "other", label: "الفرنسية والإنجليزية (م 2+2)", teacher: "الأستاذ ناصري & منصوري", topic: "قواعد ومواضيع اللغات", query: "الأستاذ ناصري إنجليزية بكالوريا الجزائر" }
+      { subject: "main", label: "الرياضيات", teacher: "الأستاذ نور الدين", topic: "دروس الرياضيات للتقني الرياضي", query: "نور الدين رياضيات تقني رياضي بكالوريا" },
+      { subject: "main", label: "الفيزياء", teacher: "الأستاذ زيرق", topic: "الفيزياء للشعب التقنية", query: "زيرق فيزياء تقني رياضي بكالوريا" },
+      { subject: "main", label: "التكنولوجيا", teacher: "تخصص تقني رياضي", topic: "مراجعة شاملة لهندسة التخصص", query: "بكالوريا الجزائر تقني رياضي مراجعة شاملة" },
+      { subject: "other", label: "الاجتماعيات", teacher: "الأستاذ بورنان", topic: "تاريخ وجغرافيا", query: "بورنان تاريخ وجغرافيا بكالوريا" },
+      { subject: "other", label: "اللغة العربية", teacher: "الأستاذ حيقون", topic: "البناء اللغوي والفكري", query: "الأستاذ حيقون لغة عربية بكالوريا" }
     ]
   },
   "تسيير واقتصاد": {
     label: "تسيير واقتصاد",
     goals: [
-      { title: "المواد الأساسية (معامل 20)", desc: "المحاسبة (6)، الاقتصاد (5)، الرياضيات (5)، الاجتماعيات (4)" },
-      { title: "الأدب واللغات والفلسفة (معامل 9)", desc: "الأدب العربي (3)، الفرنسية (2)، الإنجليزية (2)، الفلسفة (2)" },
-      { title: "القانون والعلوم الإسلامية (معامل 4)", desc: "القانون (2)، العلوم الإسلامية (2)" }
+      { title: "التسيير المحاسبي والمالي (معامل 6)", desc: "إتقان أعمال نهاية السنة، الاهتلاكات، التحليل المالي والميزانية" },
+      { title: "الرياضيات (معامل 5)", desc: "الدوال، المتتاليات الهندسية والحسابية والاحتمالات" },
+      { title: "الاقتصاد والمناجمنت (معامل 5)", desc: "فهم وحفظ السوق، النقود، البطالة، التضخم والقيادة" }
     ],
     teachers: [
-      { subject: "main", label: "المحاسبة (م 6)", teacher: "الأستاذ عبد الفتاح", topic: "تسيير محاسبي ومالي بكالوريا", query: "الأستاذ عبد الفتاح محاسبة بكالوريا الجزائر" },
-      { subject: "main", label: "الاقتصاد والمناجمنت (م 5)", teacher: "الأستاذ بوزيان", topic: "دروس وملخصات الاقتصاد", query: "الأستاذ بوزيان اقتصاد ومناجمنت بكالوريا" },
-      { subject: "main", label: "الرياضيات (م 5)", teacher: "الأستاذ نور الدين", topic: "رياضيات تسيير واقتصاد", query: "نور الدين رياضيات تسيير واقتصاد بكالوريا" },
-      { subject: "main", label: "الاجتماعيات (م 4)", teacher: "الأستاذ بورنان", topic: "تاريخ وجغرافيا", query: "بورنان تاريخ وجغرافيا بكالوريا" },
-      { subject: "other", label: "اللغة العربية (م 3)", teacher: "الأستاذ حيقون", topic: "البناء الفكري واللغوي", query: "الأستاذ حيقون لغة عربية بكالوريا" },
-      { subject: "other", label: "القانون (م 2)", teacher: "دروس القانون BAC DZ", topic: "العقود والشركات التجارية", query: "دروس القانون بكالوريا تسيير واقتصاد الجزائر" },
-      { subject: "other", label: "العلوم الإسلامية (م 2)", teacher: "الأستاذة بوسعادي", topic: "دروس العلوم الإسلامية", query: "الأستاذة بوسعادي علوم إسلامية بكالوريا" },
-      { subject: "other", label: "الفلسفة (م 2)", teacher: "الأستاذ خليل سعيداني", topic: "منهجية المقالة الفلسفية", query: "خليل سعيداني فلسفة بكالوريا" },
-      { subject: "other", label: "الفرنسية والإنجليزية (م 2+2)", teacher: "الأستاذ ناصري & منصوري", topic: "دروس اللغات الأجنبية", query: "الأستاذ ناصري إنجليزية بكالوريا الجزائر" }
+      { subject: "main", label: "المحاسبة", teacher: "الأستاذ عبد الفتاح", topic: "تسيير محاسبي ومالي بكالوريا", query: "الأستاذ عبد الفتاح محاسبة بكالوريا الجزائر" },
+      { subject: "main", label: "الاقتصاد والمناجمنت", teacher: "الأستاذ بوزيان", topic: "دروس وملخصات الاقتصاد", query: "الأستاذ بوزيان اقتصاد ومناجمنت بكالوريا" },
+      { subject: "main", label: "الرياضيات", teacher: "الأستاذ نور الدين", topic: "رياضيات تسيير واقتصاد", query: "نور الدين رياضيات تسيير واقتصاد بكالوريا" },
+      { subject: "other", label: "القانون", teacher: "دروس القانون BAC DZ", topic: "العقود والشركات التجارية", query: "دروس القانون بكالوريا تسيير واقتصاد الجزائر" },
+      { subject: "other", label: "الاجتماعيات", teacher: "الأستاذ بورنان", topic: "تاريخ وجغرافيا", query: "بورنان تاريخ وجغرافيا بكالوريا" }
     ]
   },
   "آداب وفلسفة": {
     label: "آداب وفلسفة",
     goals: [
-      { title: "المواد الأساسية (معامل 16)", desc: "الفلسفة (6)، اللغة العربية وآدابها (6)، التاريخ والجغرافيا (4)" },
-      { title: "اللغات الأجنبية (معامل 6)", desc: "اللغة الفرنسية (3)، اللغة الإنجليزية (3)" },
-      { title: "العلوم الإسلامية والرياضيات (معامل 4)", desc: "العلوم الإسلامية (2)، الرياضيات (2)" }
+      { title: "الفلسفة (معامل 6)", desc: "إتقان المقالة الجدلية، الاستقصاء بالوضع، المقارنة وتحليل نص" },
+      { title: "اللغة العربية وآدابها (معامل 6)", desc: "دراسة المدارس الشعرية، النثر العلمي، الإعراب والبلاغة" },
+      { title: "التاريخ والجغرافيا (معامل 4)", desc: "تثبيت التواريخ، الشخصيات، الخرائط والرسوم البيانية" }
     ],
     teachers: [
-      { subject: "main", label: "الفلسفة (م 6)", teacher: "الأستاذ خليل سعيداني", topic: "مقالات فلسفة آداب وفلسفة", query: "خليل سعيداني فلسفة آداب وفلسفة بكالوريا" },
-      { subject: "main", label: "اللغة العربية (م 6)", teacher: "الأستاذ حيقون", topic: "الأدب العربي والبناء اللغوي", query: "الأستاذ حيقون أدب عربي آداب وفلسفة بكالوريا" },
-      { subject: "main", label: "الاجتماعيات (م 4)", teacher: "الأستاذ بورنان", topic: "تاريخ وجغرافيا آداب وفلسفة", query: "بورنان تاريخ وجغرافيا بكالوريا" },
-      { subject: "other", label: "اللغة الفرنسية (م 3)", teacher: "الأستاذ منصوري", topic: "فرنسية آداب وفلسفة", query: "الأستاذ منصوري فرنسية بكالوريا" },
-      { subject: "other", label: "اللغة الإنجليزية (م 3)", teacher: "الأستاذ ناصري", topic: "إنجليزية آداب وفلسفة", query: "الأستاذ ناصري إنجليزية بكالوريا" },
-      { subject: "other", label: "العلوم الإسلامية (م 2)", teacher: "الأستاذ شمس الدين", topic: "دروس الشريعة الإسلامية", query: "الأستاذ شمس الدين تربية إسلامية بكالوريا" },
-      { subject: "other", label: "الرياضيات (م 2)", teacher: "الأستاذ نور الدين", topic: "رياضيات للشعب الأدبية", query: "نور الدين رياضيات آداب وفلسفة بكالوريا" }
+      { subject: "main", label: "الفلسفة", teacher: "الأستاذ خليل سعيداني", topic: "مقالات فلسفة آداب وفلسفة", query: "خليل سعيداني فلسفة آداب وفلسفة بكالوريا" },
+      { subject: "main", label: "الفلسفة", teacher: "الأستاذ بن الشيخ", topic: "منهجية وتحليل نصوص فلسفية", query: "الأستاذ بن الشيخ فلسفة بكالوريا" },
+      { subject: "main", label: "اللغة العربية", teacher: "الأستاذ حيقون", topic: "الأدب العربي والبناء اللغوي", query: "الأستاذ حيقون أدب عربي آداب وفلسفة بكالوريا" },
+      { subject: "other", label: "الاجتماعيات", teacher: "الأستاذ بورنان", topic: "تاريخ وجغرافيا آداب وفلسفة", query: "بورنان تاريخ وجغرافيا بكالوريا" },
+      { subject: "other", label: "التربية الإسلامية", teacher: "الأستاذ شمس الدين", topic: "دروس الشريعة الإسلامية", query: "الأستاذ شمس الدين تربية إسلامية بكالوريا" }
     ]
   },
   "لغات أجنبية": {
     label: "لغات أجنبية",
     goals: [
-      { title: "المواد الأساسية (معامل 19)", desc: "العربية (5)، الفرنسية (5)، الإنجليزية (5)، اللغة الثالثة (4)" },
-      { title: "الاجتماعيات والفلسفة (معامل 4)", desc: "التاريخ والجغرافيا (2)، الفلسفة (2)" },
-      { title: "العلوم الإسلامية والرياضيات (معامل 4)", desc: "العلوم الإسلامية (2)، الرياضيات (2)" }
+      { title: "اللغة الإنجليزية والفرنسية (معامل 5 لكل منهما)", desc: "إتقان القواعد، فهم النصوص وكتابة الفقرات المنهجية" },
+      { title: "اللغة الأجنبية الثالثة (معامل 4)", desc: "إسبانية / ألمانية / إيطالية — مفردات، قواعد ومواضيع سابقة" },
+      { title: "اللغة العربية (معامل 5)", desc: "البناء الفكري واللغوي وتقويم نقدي" }
     ],
     teachers: [
+      { subject: "main", label: "الإنجليزية", teacher: "English BAC DZ", topic: "Foreign Languages Units & Essays", query: "bac algerie english foreign languages unit 1" },
+      { subject: "main", label: "الفرنسية", teacher: "Français BAC DZ", topic: "Texte historique et argumentatif", query: "bac algerie francais langues etrangeres" },
+      { subject: "main", label: "اللغة العربية", teacher: "الأستاذ حيقون", topic: "دروس الأدب والبناء اللغوي", query: "الأستاذ حيقون لغة عربية بكالوريا" },
+      { subject: "other", label: "اللغة الثالثة", teacher: "Spanish/German BAC DZ", topic: "مراجعة القواعد والمواضيع", query: "بكالوريا الجزائر لغات أجنبية لغة ثالثة" },
+      { subject: "other", label: "الاجتماعيات", teacher: "الأستاذ بورنان", topic: "تاريخ وجغرافيا", query: "بورنان تاريخ وجغرافيا بكالوريا" }
+    ]
+  }
+};
 
 function getCurrentBranch() {
   const b = (state.userProfile && state.userProfile.branch) || "علوم تجريبية";
@@ -1406,166 +1397,66 @@ const BAC_21_WEEKS = [  ["الأسبوع 1: استرجاع مكثف للفصل �
   }
   window.renderHomeMembersTable();
 })();
-(function () {
-  const homeView = document.getElementById("view-home") || document.querySelector(".main");
-  if (!homeView) return;
+// ================= بطاقة جدول توقيت معتز مع التنبيه للأعضاء =================
+(function addMoatazDailyTimetable() {
+  const homeView = document.getElementById("homeView");
+  if (!homeView || document.getElementById("moatazTimetableCard")) return;
 
-  const style = document.createElement("style");
-  style.textContent = `
-    #my-custom-bac-schedule {
-      --bg-card: rgba(16, 20, 29, 0.96);
-      --bg-box: rgba(11, 14, 20, 0.94);
-      --border: rgba(99, 102, 241, 0.3);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 24px;
-      margin: 22px auto;
-      color: var(--text);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    }
-    .mcs-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-    .mcs-title { margin: 0; font-size: 1.25rem; font-weight: 800; color: #a5b4fc; }
-    .mcs-btn { background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; padding: 7px 14px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
-    .mcs-days-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-    .mcs-day-card { background: var(--bg-box); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 9px; }
-    .mcs-day-card.today-card { border: 1.5px solid #10b981; box-shadow: 0 0 25px rgba(16, 185, 129, 0.16); }
-    .mcs-day-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.07); padding-bottom: 8px; }
-    .mcs-day-name { font-size: 1.05rem; font-weight: 800; color: #fff; }
-    .mcs-today-badge { background: #10b981; color: #052e16; font-size: 0.72rem; font-weight: 800; padding: 2px 9px; border-radius: 99px; }
-    .mcs-slot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px; border-radius: 10px; font-size: 0.82rem; cursor: pointer; transition: 0.2s; border: 1px solid transparent; }
-    .mcs-slot.type-lycee { background: rgba(244, 63, 94, 0.13); border-color: rgba(244, 63, 94, 0.3); color: #fecdd3; }
-    .mcs-slot.type-cours { background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.35); color: #fde68a; font-weight: 700; }
-    .mcs-slot.type-gym   { background: rgba(56, 189, 248, 0.13); border-color: rgba(56, 189, 248, 0.3); color: #bae6fd; }
-    .mcs-slot.type-study { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.32); color: #a7f3d0; font-weight: 600; }
-    .mcs-slot.done-slot { opacity: 0.45; text-decoration: line-through; }
-    .mcs-time { font-size: 0.73rem; opacity: 0.85; white-space: nowrap; }
-    .mcs-yt-btn { text-decoration: none; background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); padding: 2px 7px; border-radius: 6px; font-size: 0.7rem; margin-right: 5px; }
-  `;
-  document.head.appendChild(style);
-
-  const card = document.createElement("section");
-  card.id = "my-custom-bac-schedule";
-  card.dir = "rtl";
+  const card = document.createElement("div");
+  card.id = "moatazTimetableCard";
+  card.style.cssText = "margin-top: 20px; padding: 18px; border-radius: 16px; background: rgba(59,130,246,0.06); border: 1px solid rgba(59,130,246,0.25);";
   card.innerHTML = `
-    <div class="mcs-header">
-      <div>
-        <h2 class="mcs-title">🔗 برنامجي الأسبوعي المربوط بمهام المنصة (<span id="mcs-week-label">الأسبوع الحالي</span>)</h2>
-        <small style="color: var(--muted);">مهام المنصة الأسبوعية موزعة تلقائياً في ساعات فراغك بين الليسي، الليكور، والجيم (راحة 10-15 د)</small>
-      </div>
-      <button type="button" class="mcs-btn" id="mcs-sync-btn">🔄 تحديث المهام</button>
+    <div style="margin-bottom: 14px; padding: 10px 14px; border-radius: 12px; background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.3); color: #fde68a; font-size: 13.5px; font-weight: bold; text-align: center;">
+      ⚠️ اسمحولي بصح هادي تاع معتز برك، كل واحد يدير تاعو 😅
     </div>
-    <div class="mcs-days-grid" id="mcs-grid"></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
+      <h3 style="margin:0; font-size:16px; color:#fff;">⏰ جدول توقيتي اليومي (الليسي + الليكور + 6 سا منصة)</h3>
+      <span style="font-size:11px; padding:3px 10px; border-radius:99px; background:rgba(59,130,246,0.2); color:#93c5fd;">معتز عمي</span>
+    </div>
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse; text-align:right; font-size:12.5px; line-height:1.6;">
+        <thead>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.12); color:#93c5fd;">
+            <th style="padding:10px 8px;">الفترة</th>
+            <th style="padding:10px 8px;">أيام الليسي (الأحد – الخميس)</th>
+            <th style="padding:10px 8px;">يوم الجمعة (مع الليكور)</th>
+            <th style="padding:10px 8px;">يوم السبت (عطلة)</th>
+          </tr>
+        </thead>
+        <tbody style="color:#e2e8f0;">
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+            <td style="padding:10px 8px; font-weight:bold; color:#38bdf8;">الصباح</td>
+            <td style="padding:10px 8px;"><b>06:00–07:00</b>: مادة ثانوية (1 سا)</td>
+            <td style="padding:10px 8px;"><b>08:00–09:30</b>: أساسية (1.5 سا)<br><b>09:30–10:30</b>: ثانوية (1 سا)</td>
+            <td style="padding:10px 8px;"><b>08:30–11:45</b>: أساسية (3 سا)<br><span style="color:#94a3b8;font-size:11px;">(تتخللها 15 د راحة)</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.02);">
+            <td style="padding:10px 8px; font-weight:bold; color:#fbbf24;">الالتزامات</td>
+            <td style="padding:10px 8px;"><b>08:00–16:00</b>: الدراسة في الليسي</td>
+            <td style="padding:10px 8px;"><b>11:00–13:00</b>: ليكور رياضيات<br><b>14:00–16:00</b>: ليكور علوم وفيزياء</td>
+            <td style="padding:10px 8px; color:#4ade80;">متفرغ بالكامل للمنصة</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+            <td style="padding:10px 8px; font-weight:bold; color:#a78bfa;">الراحة</td>
+            <td style="padding:10px 8px;"><b>16:00–17:30</b>: غداء وقيلولة (1.5 سا)</td>
+            <td style="padding:10px 8px;"><b>13:00–14:00</b>: جمعة وغداء<br><b>16:00–17:30</b>: راحة (1.5 سا)</td>
+            <td style="padding:10px 8px;"><b>11:45–14:00</b>: غداء وراحة (2.25 سا)</td>
+          </tr>
+          <tr style="border-bottom:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.02);">
+            <td style="padding:10px 8px; font-weight:bold; color:#4ade80;">المساء</td>
+            <td style="padding:10px 8px;"><b>17:30–19:00</b>: أساسية (1.5 سا)<br><b>19:45–22:15</b>: أساسية (2.5 سا)<br><b>22:15–23:00</b>: ثانوية (1 سا)</td>
+            <td style="padding:10px 8px;"><b>17:30–19:00</b>: أساسية (1.5 سا)<br><b>20:00–21:00</b>: أساسية (1 سا)<br><b>21:00–22:00</b>: ثانوية (1 سا)</td>
+            <td style="padding:10px 8px;"><b>14:00–15:00</b>: أساسية (1 سا)<br><b>15:30–17:30</b>: ثانوية (2 سا)<br><b>17:30–23:00</b>: مساء حر للراحة</td>
+          </tr>
+          <tr>
+            <td style="padding:10px 8px; font-weight:bold; color:#f472b6;">النوم</td>
+            <td style="padding:10px 8px;"><b>23:00–05:30</b> (6.5 ساعات)</td>
+            <td style="padding:10px 8px;"><b>22:00–07:30</b> (9.5 ساعات)</td>
+            <td style="padding:10px 8px;"><b>23:00–05:30</b> (6.5 ساعات)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   `;
   homeView.appendChild(card);
-
-  function getPlatformDayTasks(dayIdx) {
-    if (typeof plan !== "undefined" && Array.isArray(plan) && plan[dayIdx]) {
-      const d = plan[dayIdx];
-      const mainT = (d.mainTasks && d.mainTasks[0]) ? d.mainTasks[0] : { id: "m_" + dayIdx, title: "مادة أساسية (المنصة)", query: "بكالوريا الجزائر" };
-      const subT  = (d.subTasks && d.subTasks[0])  ? d.subTasks[0]  : { id: "s_" + dayIdx, title: "مادة ثانوية (المنصة)", query: "بكالوريا الجزائر" };
-      return { mainT, subT, week: d.week || 1 };
-    }
-    return {
-      mainT: { id: "m_" + dayIdx, title: "مادة أساسية (المنصة)", query: "بكالوريا 2027" },
-      subT:  { id: "s_" + dayIdx, title: "مادة ثانوية (المنصة)", query: "بكالوريا 2027" },
-      week: 1
-    };
-  }
-
-  function isDone(taskId, fallbackKey) {
-    if (typeof state !== "undefined" && state.progress && taskId && (taskId in state.progress)) {
-      return !!state.progress[taskId];
-    }
-    const local = JSON.parse(localStorage.getItem("bac2027_synced_slots") || "{}");
-    return !!local[fallbackKey];
-  }
-
-  window.mcsToggleTask = function (taskId, fallbackKey) {
-    const nextVal = !isDone(taskId, fallbackKey);
-    const local = JSON.parse(localStorage.getItem("bac2027_synced_slots") || "{}");
-    local[fallbackKey] = nextVal;
-    localStorage.setItem("bac2027_synced_slots", JSON.stringify(local));
-
-    if (typeof state !== "undefined" && state.progress && taskId) {
-      state.progress[taskId] = nextVal;
-      if (typeof saveState === "function") saveState();
-      if (typeof renderAll === "function") renderAll();
-    }
-    renderSyncedSchedule();
-  };
-
-  function renderSyncedSchedule() {
-    const grid = document.getElementById("mcs-grid");
-    if (!grid) return;
-
-    const todayNum = new Date().getDay();
-    const wInfo = getPlatformDayTasks(0);
-    const wLbl = document.getElementById("mcs-week-label");
-    if (wLbl) wLbl.textContent = "الأسبوع " + wInfo.week;
-
-    const schedule = [
-      { idx: 0, name: "الأحد", slots: [
-        { time: "08:00 - 15:30", title: "🏫 الليسي", type: "lycee" },
-        { time: "16:00 - 17:30", title: "🏋️ الجيم (1.5 سا)", type: "gym" },
-        { time: "18:30 - 20:00", task: getPlatformDayTasks(0).mainT, label: "🔥 أساسية:", type: "study" },
-        { time: "20:15 - 21:45", task: getPlatformDayTasks(0).subT,  label: "📚 ثانوية (راحة 15د):", type: "study" }
-      ]},
-      { idx: 1, name: "الإثنين", slots: [
-        { time: "08:00 - 17:30", title: "🏫 الليسي", type: "lycee" },
-        { time: "18:00 - 19:30", title: "🏋️ الجيم (1.5 سا)", type: "gym" },
-        { time: "20:15 - 21:30", task: getPlatformDayTasks(1).mainT, label: "🔥 أساسية:", type: "study" },
-        { time: "21:40 - 22:30", task: getPlatformDayTasks(1).subT,  label: "📚 ثانوية (راحة 10د):", type: "study" }
-      ]},
-      { idx: 2, name: "الثلاثاء", slots: [
-        { time: "08:00 - 12:00", title: "🏫 الليسي", type: "lycee" },
-        { time: "13:30 - 15:30", task: getPlatformDayTasks(2).mainT, label: "🔥 أساسية:", type: "study" },
-        { time: "15:45 - 17:15", title: "🏋️ الجيم (1.5 سا)", type: "gym" },
-        { time: "18:30 - 20:00", title: "🧬 علوم طبيعية: مراجعة دروس الليسي", type: "study" },
-        { time: "20:15 - 21:30", task: getPlatformDayTasks(2).subT,  label: "📚 ثانوية (راحة 15د):", type: "study" }
-      ]},
-      { idx: 3, name: "الأربعاء", slots: [
-        { time: "08:00 - 17:30", title: "🏫 الليسي (راحة من الجيم)", type: "lycee" },
-        { time: "18:15 - 19:30", task: getPlatformDayTasks(3).subT,  label: "📚 ثانوية:", type: "study" },
-        { time: "19:45 - 21:15", task: getPlatformDayTasks(3).mainT, label: "🔥 أساسية (راحة 15د):", type: "study" },
-        { time: "21:25 - 22:15", title: "🧠 فلسفة: ضبط مقالة (راحة 10د)", type: "study" }
-      ]},
-      { idx: 4, name: "الخميس", slots: [
-        { time: "08:00 - 15:30", title: "🏫 الليسي", type: "lycee" },
-        { time: "16:00 - 17:30", title: "🏋️ الجيم (1.5 سا)", type: "gym" },
-        { time: "18:30 - 20:00", task: getPlatformDayTasks(4).mainT, label: "🔥 أساسية:", type: "study" },
-        { time: "20:15 - 21:30", task: getPlatformDayTasks(4).subT,  label: "📚 ثانوية (راحة 15د):", type: "study" }
-      ]},
-      { idx: 5, name: "الجمعة", slots: [
-        { time: "08:30 - 10:30", task: getPlatformDayTasks(5).mainT, label: "🔥 أساسية:", type: "study" },
-        { time: "10:45 - 12:15", task: getPlatformDayTasks(5).subT,  label: "📚 ثانوية (راحة 15د):", type: "study" },
-        { time: "16:00 - 18:00", title: "🧬 ليكور علوم طبيعية", type: "cours" },
-        { time: "18:30 - 20:00", title: "🏋️ الجيم (1.5 سا)", type: "gym" },
-        { time: "20:30 - 22:00", title: "🧬 تثبيت درس ليكور العلوم", type: "study" }
-      ]},
-      { idx: 6, name: "السبت", slots: [
-        { time: "08:30 - 10:30", title: "⚛️ فيزياء: حل موضوع بكالوريا", type: "study" },
-        { time: "11:00 - 13:00", title: "📐 ليكور رياضيات", type: "cours" },
-        { time: "14:30 - 16:00", task: getPlatformDayTasks(6).mainT, label: "🔥 أساسية:", type: "study" },
-        { time: "16:15 - 17:45", title: "🏋️ الجيم (1.5 سا)", type: "gym" },
-        { time: "18:30 - 20:00", task: getPlatformDayTasks(6).subT,  label: "📚 ثانوية:", type: "study" }
-      ]}
-    ];
-
-    grid.innerHTML = schedule.map(d => {
-      const isToday = d.idx === todayNum;
-      const slotsHtml = d.slots.map((s, sIdx) => {
-        const fKey = d.idx + "_" + sIdx;
-        const tId = s.task ? s.task.id : "";
-        const completed = isDone(tId, fKey);
-        const text = s.task ? (s.label + " " + s.task.title) : s.title;
-        const ytBtn = (s.task && s.task.query)
-          ? '<a href="https://youtube.com' + encodeURIComponent(s.task.query) + '" target="_blank" onclick="event.stopPropagation()" class="mcs-yt-btn">▶ فيديو</a>'
-          : "";
-        return '<div class="mcs-slot type-' + s.type + (completed ? ' done-slot' : '') + '" onclick="mcsToggleTask(\'' + tId + '\', \'' + fKey + '\')"><div><span>' + (completed ? '✔ ' : '') + text + '</span>' + ytBtn + '</div><span class="mcs-time">' + s.time + '</span></div>';
-      }).join("");
-
-
- 
+})();
