@@ -85,7 +85,10 @@
         </div>
         <div class="top-actions">
           <span class="pill"><span class="green-dot"></span> مساحة المجموعة</span>
-          <button class="icon-btn" id="focusBtn" title="وضع التركيز">◉</button>
+          <button class="icon-btn" id="focusBtn" title="وضع التركيز">◉</button><button type="button" class="pill" id="enableNotifBtn" onclick="activateSiteNotifications()" style="cursor:pointer; border:1px solid rgba(99,102,241,0.4); background:rgba(99,102,241,0.15); color:#fff;">
+  🔔 تفعيل الإشعارات
+</button>
+
         </div>
       </header>
       <!-- نظام المواد الشامل لجميع شعب البكالوريا الجزائرية - BAC 2027 -->
@@ -1595,5 +1598,103 @@
     })();
   </script>
 </section> 
+  <script>
+  (function() {
+    const btn = document.getElementById('enableNotifBtn');
+
+    function updateNotifBtnState() {
+      if (!btn) return;
+      if (!("Notification" in window)) {
+        btn.textContent = "🔕 غير مدعوم";
+        return;
+      }
+      if (Notification.permission === "granted") {
+        btn.textContent = "✅ الإشعارات مفعلة";
+        btn.style.background = "rgba(16, 185, 129, 0.2)";
+        btn.style.borderColor = "rgba(16, 185, 129, 0.5)";
+      } else if (Notification.permission === "denied") {
+        btn.textContent = "🚫 الإشعارات محظورة";
+      }
+    }
+
+    function playBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.3);
+        gain.gain.setValueAtTime(0.2, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.8);
+      } catch (e) {}
+    }
+
+    window.activateSiteNotifications = function() {
+      if (!("Notification" in window)) {
+        alert("متصفحك لا يدعم إشعارات النظام، سيعمل التنبيه الصوتي فقط.");
+        playBeep();
+        return;
+      }
+
+      if (Notification.permission === "granted") {
+        playBeep();
+        new Notification("🎓 إشعارات BAC 2027 تعمل بنجاح!", {
+          body: "سيصلك تنبيه صوتي ومنبثق فور حلول مواعيد جدولك ومهامك."
+        });
+        return;
+      }
+
+      if (Notification.permission === "denied") {
+        alert("لقد قمت بحظر الإشعارات سابقاً. لتفعيلها: اضغط على أيقونة القفل 🔒 بجانب رابط الموقع في الأعلى واختر (السماح للإشعارات / Allow Notifications).");
+        return;
+      }
+
+      Notification.requestPermission().then(permission => {
+        updateNotifBtnState();
+        if (permission === "granted") {
+          playBeep();
+          new Notification("🎉 تم تفعيل إشعارات BAC 2027!", {
+            body: "ممتاز! سنذكرك بمواعيد الليكور، الجيم، وجلسات المراجعة في وقتها."
+          });
+        }
+      });
+    };
+
+    // فحص مواعيد جدولك الشخصي (قبل الحصة بـ 10 دقائق وعند بدايتها)
+    const SCHEDULE_ALERTS = {
+      0: { "15:50": "الجيم بعد 10 دقائق 🏋️", "18:30": "حان وقت العلوم الطبيعية 🧬", "20:15": "حان وقت الأدب العربي / الفلسفة 📖" },
+      1: { "17:50": "الجيم بعد 10 دقائق 🏋️", "20:15": "حان وقت تطبيقات الرياضيات 📐", "21:40": "حان وقت العلوم الإسلامية 🕌" },
+      2: { "13:30": "حان وقت حل تمارين الفيزياء ⚛️", "15:35": "الجيم بعد 10 دقائق 🏋️", "18:30": "حان وقت العلوم الطبيعية 🧬", "20:15": "حان وقت التاريخ والجغرافيا 🌍" },
+      3: { "18:15": "حان وقت الفرنسية / الإنجليزية 🇫🇷🇬🇧", "19:45": "حان وقت الفيزياء ⚛️", "21:25": "حان وقت الفلسفة 🧠" },
+      4: { "15:50": "الجيم بعد 10 دقائق 🏋️", "18:30": "حان وقت الرياضيات 📐", "20:15": "حان وقت الاجتماعيات / الشريعة 🌍" },
+      5: { "08:30": "تحضير ليكور العلوم 🧬", "10:45": "حان وقت الرياضيات 📐", "15:50": "ليكور العلوم بعد 10 دقائق 🧬", "18:20": "الجيم بعد 10 دقائق 🏋️", "20:30": "تثبيت درس ليكور العلوم 🧬" },
+      6: { "08:30": "حان وقت الفيزياء ⚛️", "10:50": "ليكور الرياضيات بعد 10 دقائق 📐", "14:30": "تثبيت درس ليكور الرياضيات 📐", "16:05": "الجيم بعد 10 دقائق 🏋️", "18:30": "حان وقت الأدب العربي 📖", "20:15": "حان وقت اللغات الأجنبية 🇬🇧" }
+    };
+
+    let lastAlertKey = "";
+    setInterval(() => {
+      const now = new Date();
+      const day = now.getDay();
+      const hm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const key = `${day}_${hm}`;
+
+      if (key !== lastAlertKey && SCHEDULE_ALERTS[day] && SCHEDULE_ALERTS[day][hm]) {
+        lastAlertKey = key;
+        const msg = SCHEDULE_ALERTS[day][hm];
+        playBeep();
+        if ("Notification" in window && Notification.permission === "granted") {
+          new Notification("⏰ تذكير منصة BAC 2027", { body: msg });
+        }
+      }
+    }, 15000);
+
+    updateNotifBtnState();
+  })();
+</script>
 </body>
 </html>
