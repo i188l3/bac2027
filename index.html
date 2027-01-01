@@ -88,6 +88,265 @@
           <button class="icon-btn" id="focusBtn" title="وضع التركيز">◉</button>
         </div>
       </header>
+      <!-- نظام المواد الشامل لجميع شعب البكالوريا الجزائرية - BAC 2027 -->
+<section id="bac-streams-hub" dir="rtl">
+  <style>
+    #bac-streams-hub {
+      --bg-card: rgba(16, 20, 29, 0.95);
+      --bg-box: rgba(11, 14, 20, 0.9);
+      --border: rgba(99, 102, 241, 0.25);
+      --primary: #6366f1;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+      margin: 24px auto;
+      max-width: 1050px;
+      color: var(--text);
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    .bsh-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .bsh-title {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* أزرار اختيار الشعبة */
+    .bsh-streams-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .bsh-stream-btn {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #cbd5e1;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .bsh-stream-btn:hover {
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .bsh-stream-btn.active {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      border-color: #818cf8;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+    }
+
+    .bsh-section-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 18px 0 12px;
+    }
+
+    .bsh-badge-core { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); padding: 3px 10px; border-radius: 99px; font-size: 0.76rem; }
+    .bsh-badge-sec  { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); padding: 3px 10px; border-radius: 99px; font-size: 0.76rem; }
+
+    .bsh-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 14px;
+    }
+
+    .bsh-card {
+      background: var(--bg-box);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .bsh-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(99, 102, 241, 0.45);
+    }
+
+    .bsh-card.core-card { border-top: 3px solid var(--emerald); }
+    .bsh-card.sec-card  { border-top: 3px solid var(--amber); }
+
+    .bsh-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .bsh-sub-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .bsh-coeff {
+      background: rgba(255,255,255,0.07);
+      color: #e2e8f0;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .bsh-teachers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .bsh-teacher-link {
+      text-decoration: none;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      color: #c7d2fe;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      transition: background 0.2s;
+    }
+
+    .bsh-teacher-link:hover {
+      background: rgba(99, 102, 241, 0.3);
+      color: #fff;
+    }
+  </style>
+
+  <div class="bsh-header">
+    <div>
+      <h2 class="bsh-title">🎓 جميع مواد البكالوريا حسب شعبتك</h2>
+      <small style="color: var(--muted);">اختر شعبتك لتظهر لك جميع المواد الأساسية والثانوية بمعاملاتها وأساتذتها</small>
+    </div>
+    <div id="bsh-active-summary" style="background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.35); padding: 6px 14px; border-radius: 99px; font-size: 0.84rem; color: #c7d2fe; font-weight: 700;">
+      الشعبة: علوم تجريبية
+    </div>
+  </div>
+
+  <!-- أزرار الشعب الست -->
+  <div class="bsh-streams-bar" id="bsh-streams-bar"></div>
+
+  <!-- قسم المواد الأساسية -->
+  <div class="bsh-section-label">
+    <span>🔥 المواد الأساسية لشعبتك</span>
+    <span class="bsh-badge-core" id="bsh-core-count">0 مواد</span>
+  </div>
+  <div class="bsh-cards-grid" id="bsh-core-grid"></div>
+
+  <!-- قسم المواد الثانوية -->
+  <div class="bsh-section-label" style="margin-top: 26px;">
+    <span>📚 المواد الثانوية والمكملة لشعبتك</span>
+    <span class="bsh-badge-sec" id="bsh-sec-count">0 مواد</span>
+  </div>
+  <div class="bsh-cards-grid" id="bsh-sec-grid"></div>
+
+  <script>
+    (function() {
+      const STREAMS_DATA = {
+        sciences: {
+          label: "🧪 علوم تجريبية",
+          core: [
+            { name: "علوم الطبيعة والحياة", coeff: 6, icon: "🧬", teachers: ["أ. شاوش", "أ. كتفي شريف", "أ. مصطفى بدد"] },
+            { name: "العلوم الفيزيائية", coeff: 5, icon: "⚛️", teachers: ["أ. عبد اللطيف", "أ. شعلال", "أ. ترير"] },
+            { name: "الرياضيات", coeff: 5, icon: "📐", teachers: ["أ. نور الدين", "أ. جوفر", "أ. بوعزة"] }
+          ],
+          secondary: [
+            { name: "اللغة العربية وآدابها", coeff: 3, icon: "📖", teachers: ["أ. حيقون أسامة", "أ. خالد حماش"] },
+            { name: "التاريخ والجغرافيا", coeff: 2, icon: "🌍", teachers: ["أ. بورنان", "أ. قنشوبة"] },
+            { name: "اللغة الفرنسية", coeff: 2, icon: "🇫🇷", teachers: ["أ. منصوري", "أ. سالي"] },
+            { name: "اللغة الإنجليزية", coeff: 2, icon: "🇬🇧", teachers: ["أ. ناصري", "أ. منصوري"] },
+            { name: "العلوم الإسلامية", coeff: 2, icon: "🕌", teachers: ["أ. بوسعادي", "أ. شمس الدين"] },
+            { name: "الفلسفة", coeff: 2, icon: "🧠", teachers: ["أ. خليل سعيداني", "أ. هواري"] }
+          ]
+        },
+        math: {
+          label: "📐 رياضيات",
+          core: [
+            { name: "الرياضيات", coeff: 7, icon: "📐", teachers: ["أ. نور الدين", "أ. جوفر", "أ. كساسي"] },
+            { name: "العلوم الفيزيائية", coeff: 6, icon: "⚛️", teachers: ["أ. عبد اللطيف", "أ. شعلال", "أ. زدون"] }
+          ],
+          secondary: [
+            { name: "اللغة العربية وآدابها", coeff: 3, icon: "📖", teachers: ["أ. حيقون أسامة", "أ. خالد حماش"] },
+            { name: "علوم الطبيعة والحياة", coeff: 2, icon: "🧬", teachers: ["أ. شاوش", "أ. كتفي شريف"] },
+            { name: "التاريخ والجغرافيا", coeff: 2, icon: "🌍", teachers: ["أ. بورنان", "أ. قنشوبة"] },
+            { name: "اللغة الفرنسية", coeff: 2, icon: "🇫🇷", teachers: ["أ. منصوري", "أ. سالي"] },
+            { name: "اللغة الإنجليزية", coeff: 2, icon: "🇬🇧", teachers: ["أ. ناصري", "أ. منصوري"] },
+            { name: "العلوم الإسلامية", coeff: 2, icon: "🕌", teachers: ["أ. بوسعادي", "أ. شمس الدين"] },
+            { name: "الفلسفة", coeff: 2, icon: "🧠", teachers: ["أ. خليل سعيداني", "أ. هواري"] }
+          ]
+        },
+        tech: {
+          label: "⚙️ تقني رياضي",
+          core: [
+            { name: "التكنولوجيا (هندسة: ميكانيك / كهرباء / مدنية / طرائق)", coeff: 7, icon: "⚙️", teachers: ["دروس الهندسة YouTube", "مواضيع ONEC"] },
+            { name: "الرياضيات", coeff: 6, icon: "📐", teachers: ["أ. نور الدين", "أ. جوفر"] },
+            { name: "العلوم الفيزيائية", coeff: 6, icon: "⚛️", teachers: ["أ. عبد اللطيف", "أ. شعلال"] }
+          ],
+          secondary: [
+            { name: "اللغة العربية وآدابها", coeff: 3, icon: "📖", teachers: ["أ. حيقون أسامة", "أ. خالد حماش"] },
+            { name: "التاريخ والجغرافيا", coeff: 2, icon: "🌍", teachers: ["أ. بورنان", "أ. قنشوبة"] },
+            { name: "اللغة الفرنسية", coeff: 2, icon: "🇫🇷", teachers: ["أ. منصوري", "أ. سالي"] },
+            { name: "اللغة الإنجليزية", coeff: 2, icon: "🇬🇧", teachers: ["أ. ناصري", "أ. منصوري"] },
+            { name: "العلوم الإسلامية", coeff: 2, icon: "🕌", teachers: ["أ. بوسعادي", "أ. شمس الدين"] },
+            { name: "الفلسفة", coeff: 2, icon: "🧠", teachers: ["أ. خليل سعيداني", "أ. هواري"] }
+          ]
+        },
+        gestion: {
+          label: "📊 تسيير واقتصاد",
+          core: [
+            { name: "التسيير المحاسبي والمالي", coeff: 6, icon: "📊", teachers: ["أ. جابي", "أ. عياشي", "أ. سفيان"] },
+            { name: "الاقتصاد والمناجمنت", coeff: 5, icon: "💼", teachers: ["أ. جابي", "أ. بوعلام"] },
+            { name: "الرياضيات", coeff: 5, icon: "📐", teachers: ["أ. نور الدين", "أ. بوعزة"] },
+            { name: "التاريخ والجغرافيا", coeff: 4, icon: "🌍", teachers: ["أ. بورنان", "أ. قنشوبة"] }
+          ],
+          secondary: [
+            { name: "اللغة العربية وآدابها", coeff: 3, icon: "📖", teachers: ["أ. حيقون أسامة", "أ. خالد حماش"] },
+            { name: "القانون", coeff: 2, icon: "⚖️", teachers: ["دروس القانون BAC"] },
+            { name: "اللغة الفرنسية", coeff: 2, icon: "🇫🇷", teachers: ["أ. منصوري", "أ. سالي"] },
+            { name: "اللغة الإنجليزية", coeff: 2, icon: "🇬🇧", teachers: ["أ. ناصري", "أ. منصوري"] },
+            { name: "العلوم الإسلامية", coeff: 2, icon: "🕌", teachers: ["أ. بوسعادي", "أ. شمس الدين"] },
+            { name: "الفلسفة", coeff: 2, icon: "🧠", teachers: ["أ. خليل سعيداني", "أ. هواري"] }
+          ]
+        },
+        philo: {
+          label: "📚 آداب وفلسفة",
+          core: [
+            { name: "الفلسفة", coeff: 6, icon: "🧠", teachers: ["أ. خليل سعيداني", "أ. هواري", "أ. بن عثمان"] },
+            { name: "اللغة العربية وآدابها", coeff: 6, icon: "📖", teachers: ["أ. حيقون أسامة", "أ. خالد حماش"] }, 
 <!-- ضع هذا الكود الكامل للجدول الأسبوعي بعد السطر 89 -->
 <section id="smart-weekly-schedule" dir="rtl">
   <style>
