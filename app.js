@@ -1569,3 +1569,186 @@ const BAC_21_WEEKS = [  ["الأسبوع 1: استرجاع مكثف للفصل �
         { time: "08:30 - 10:30", task: getDayTasks(5).main, lbl: "🔥 أساسية:", type: "study" },
         { time: "10:45 - 12:15", task: getDayTasks(5).sub, lbl: "📚 ثانوية (راحة 15د):", type: "study" },
         { time: "16:00 - 18:00", title: "🧬 ليكور علوم طبيعية", type: "cours" },
+        { time: "18:30 - 20:00", title: "🏋️ الجيم (1.5 سا)", type: "gym" },
+        { time: "20:30 - 22:00", title: "🧬 تثبيت درس ليكور العلوم", type: "study" }
+      ]},
+      { idx: 6, name: "السبت", slots: [
+        { time: "08:30 - 10:30", title: "⚛️ فيزياء: حل موضوع بكالوريا", type: "study" },
+        { time: "11:00 - 13:00", title: "📐 ليكور رياضيات", type: "cours" },
+        { time: "14:30 - 16:00", task: getDayTasks(6).main, lbl: "🔥 أساسية:", type: "study" },
+        { time: "16:15 - 17:45", title: "🏋️ الجيم (1.5 سا)", type: "gym" },
+        { time: "18:30 - 20:00", task: getDayTasks(6).sub, lbl: "📚 ثانوية:", type: "study" }
+      ]}
+    ];
+
+    const gridEl = document.createElement("div");
+    gridEl.className = "ubp-grid";
+
+    myPlan.forEach(function (d) {
+      const cardEl = document.createElement("div");
+      cardEl.className = "ubp-day-card" + (d.idx === today ? " today" : "");
+
+      const headEl = document.createElement("div");
+      headEl.className = "ubp-day-head";
+      const nameB = document.createElement("strong");
+      nameB.textContent = d.name;
+      headEl.appendChild(nameB);
+
+      if (d.idx === today) {
+        const pill = document.createElement("span");
+        pill.className = "ubp-today-pill";
+        pill.textContent = "📍 اليوم";
+        headEl.appendChild(pill);
+      }
+      cardEl.appendChild(headEl);
+
+      d.slots.forEach(function (s, sIdx) {
+        const key = d.idx + "_" + sIdx;
+        const tid = s.task ? s.task.id : "";
+        const done = isSlotDone(tid, key);
+        const txt = s.task ? (s.lbl + " " + s.task.title) : s.title;
+
+        const slotEl = document.createElement("div");
+        slotEl.className = "ubp-slot t-" + s.type + (done ? " done" : "");
+        slotEl.onclick = function () { toggleSlot(tid, key); };
+
+        const leftBox = document.createElement("div");
+        const spanTxt = document.createElement("span");
+        spanTxt.textContent = (done ? "✔ " : "") + txt;
+        leftBox.appendChild(spanTxt);
+
+        if (s.task && s.task.query) {
+          const ytLink = document.createElement("a");
+          const baseUrl = (typeof YT_SEARCH_BASE !== "undefined") ? YT_SEARCH_BASE : "https://youtube.com";
+          ytLink.href = baseUrl + encodeURIComponent(s.task.query);
+          ytLink.target = "_blank";
+          ytLink.className = "ubp-yt";
+          ytLink.textContent = "▶ فيديو";
+          ytLink.onclick = function (e) { e.stopPropagation(); };
+          leftBox.appendChild(ytLink);
+        }
+
+        const timeSpan = document.createElement("span");
+        timeSpan.style.cssText = "font-size:.72rem;opacity:.85;white-space:nowrap";
+        timeSpan.textContent = s.time;
+
+        slotEl.appendChild(leftBox);
+        slotEl.appendChild(timeSpan);
+        cardEl.appendChild(slotEl);
+      });
+
+      gridEl.appendChild(cardEl);
+    });
+
+    bodyDiv.appendChild(gridEl);
+  }
+
+  function renderFreeMode() {
+    bodyDiv.innerHTML = "";
+    const grid = JSON.parse(localStorage.getItem("bac2027_free_grid") || "null") || DAYS.map(function () { return ["empty", "empty", "empty", "empty", "empty", "empty"]; });
+    const opts = [
+      { v: "empty", l: "— فارغ —" },
+      { v: "lycee", l: "🏫 ليسي" },
+      { v: "cours", l: "📚 ليكور" },
+      { v: "gym", l: "🏋️ جيم" },
+      { v: "main", l: "🔥 أساسية (المنصة)" },
+      { v: "sub", l: "📖 ثانوية (المنصة)" }
+    ];
+
+    const wrap = document.createElement("div");
+    wrap.className = "ubp-table-wrap";
+    const table = document.createElement("table");
+    table.className = "ubp-table";
+
+    const thead = document.createElement("thead");
+    const headRow = document.createElement("tr");
+    ["اليوم", "08:00-10:00", "10:00-12:00", "13:30-15:30", "15:30-17:30", "18:30-20:30", "20:30-22:30"].forEach(function (h) {
+      const th = document.createElement("th");
+      th.textContent = h;
+      headRow.appendChild(th);
+    });
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+    DAYS.forEach(function (day, dIdx) {
+      const tr = document.createElement("tr");
+      const dayTd = document.createElement("td");
+      dayTd.style.fontWeight = "800";
+      dayTd.textContent = day;
+      tr.appendChild(dayTd);
+
+      for (let sIdx = 0; sIdx < 6; sIdx++) {
+        const td = document.createElement("td");
+        const sel = document.createElement("select");
+        sel.className = "ubp-select";
+        opts.forEach(function (o) {
+          const opt = document.createElement("option");
+          opt.value = o.v;
+          opt.textContent = o.l;
+          if (grid[dIdx][sIdx] === o.v) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        sel.onchange = function () {
+          const cur = JSON.parse(localStorage.getItem("bac2027_free_grid") || "null") || DAYS.map(function () { return ["empty", "empty", "empty", "empty", "empty", "empty"]; });
+          cur[dIdx][sIdx] = sel.value;
+          localStorage.setItem("bac2027_free_grid", JSON.stringify(cur));
+        };
+        td.appendChild(sel);
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    });
+
+    table.appendChild(tbody);
+    wrap.appendChild(table);
+    bodyDiv.appendChild(wrap);
+  }
+
+  function renderUnified() {
+    btnCustom.classList.toggle("active", currentMode === "custom");
+    btnFree.classList.toggle("active", currentMode === "free");
+    btnPrimary.textContent = currentMode === "custom" ? "🔄 مزامنة مهام المنصة" : "✨ توزيع تلقائي على الفارغ";
+    if (currentMode === "custom") renderCustomMode();
+    else renderFreeMode();
+  }
+
+  btnCustom.onclick = function () {
+    currentMode = "custom";
+    localStorage.setItem("bac2027_planner_mode", "custom");
+    renderUnified();
+  };
+
+  btnFree.onclick = function () {
+    currentMode = "free";
+    localStorage.setItem("bac2027_planner_mode", "free");
+    renderUnified();
+  };
+
+  btnPrimary.onclick = function () {
+    if (currentMode === "custom") {
+      renderUnified();
+    } else {
+      const grid = JSON.parse(localStorage.getItem("bac2027_free_grid") || "null") || DAYS.map(function () { return ["empty", "empty", "empty", "empty", "empty", "empty"]; });
+      let toggle = true;
+      for (let d = 0; d < 7; d++) {
+        for (let s = 0; s < 6; s++) {
+          if (grid[d][s] === "empty") {
+            grid[d][s] = toggle ? "main" : "sub";
+            toggle = !toggle;
+          }
+        }
+      }
+      localStorage.setItem("bac2027_free_grid", JSON.stringify(grid));
+      renderUnified();
+    }
+  };
+
+  btnReset.onclick = function () {
+    if (currentMode === "custom") localStorage.removeItem("bac2027_unified_done");
+    else localStorage.removeItem("bac2027_free_grid");
+    renderUnified();
+  };
+
+  renderUnified();
+})();
