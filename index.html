@@ -88,7 +88,159 @@
           <button class="icon-btn" id="focusBtn" title="وضع التركيز">◉</button>
         </div>
       </header>
+<!-- ضع هذا الكود الكامل للجدول الأسبوعي بعد السطر 89 -->
+<section id="smart-weekly-schedule" dir="rtl">
+  <style>
+    #smart-weekly-schedule {
+      --bg-card: rgba(16, 20, 29, 0.94);
+      --border-color: rgba(99, 102, 241, 0.25);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 22px;
+      margin: 20px auto;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+    .sws-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .sws-title { margin: 0; font-size: 1.25rem; font-weight: 800; color: #a5b4fc; }
+    .sws-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sws-btn { border: none; padding: 8px 14px; border-radius: 10px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+    .sws-btn-auto { background: #10b981; color: #fff; }
+    .sws-btn-clear { background: rgba(244, 63, 94, 0.15); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.3); }
+    .sws-table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .sws-table { width: 100%; border-collapse: collapse; min-width: 760px; text-align: center; }
+    .sws-table th { background: rgba(99, 102, 241, 0.14); color: #c7d2fe; padding: 10px 6px; font-size: 0.82rem; }
+    .sws-table td { padding: 7px 5px; border: 1px solid rgba(255, 255, 255, 0.06); }
+    .sws-day-col { font-weight: 800; background: rgba(255, 255, 255, 0.02); width: 90px; }
+    .sws-slot-select { width: 100%; background: #0f131c; color: #e2e8f0; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 8px; padding: 6px 4px; font-size: 0.78rem; }
+    .slot-lycee { background: rgba(244, 63, 94, 0.18) !important; border-color: #f43f5e !important; color: #fecdd3 !important; }
+    .slot-cours { background: rgba(245, 158, 11, 0.18) !important; border-color: #f59e0b !important; color: #fde68a !important; }
+    .slot-task  { background: rgba(16, 185, 129, 0.2) !important; border-color: #10b981 !important; color: #a7f3d0 !important; font-weight: 700; }
+    .sws-free-badge { background: rgba(99, 102, 241, 0.18); color: #a5b4fc; padding: 4px 8px; border-radius: 8px; font-size: 0.76rem; font-weight: 700; }
+    .sws-summary-bar { margin-top: 14px; background: rgba(16, 185, 129, 0.09); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 12px; padding: 10px 14px; font-size: 0.84rem; color: #d1fae5; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  </style>
 
+  <div class="sws-top">
+    <div>
+      <h2 class="sws-title">📅 جدولك الأسبوعي الذكي (ليسي + ليكور + مهام المنصة)</h2>
+      <small style="color: var(--text-muted);">املأ أوقات الليسي وليكور، ثم اضغط لتوزيع مهام المنصة على الساعات الفارغة</small>
+    </div>
+    <div class="sws-actions">
+      <button type="button" class="sws-btn sws-btn-auto" onclick="swsAutoDistribute()">✨ وزّع مهام المنصة على الساعات الباقية</button>
+      <button type="button" class="sws-btn sws-btn-clear" onclick="swsResetTable()">🗑 تفريغ الجدول</button>
+    </div>
+  </div>
+
+  <div class="sws-table-wrap">
+    <table class="sws-table">
+      <thead>
+        <tr>
+          <th>اليوم</th>
+          <th>08:00 - 10:00</th>
+          <th>10:00 - 12:00</th>
+          <th>13:30 - 15:30</th>
+          <th>15:30 - 17:30</th>
+          <th>18:30 - 20:30</th>
+          <th>20:30 - 22:30</th>
+          <th>الساعات الباقية</th>
+        </tr>
+      </thead>
+      <tbody id="sws-tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="sws-summary-bar" id="sws-summary"></div>
+
+  <script>
+    (function() {
+      const DAYS = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+      const SLOTS_COUNT = 6;
+      let scheduleData = JSON.parse(localStorage.getItem('bac2027_weekly_grid') || 'null') || DAYS.map(() => Array(SLOTS_COUNT).fill('empty'));
+
+      const OPTIONS = [
+        { val: 'empty', label: '— خانة فارغة —' },
+        { val: 'lycee', label: '🏫 ليسي' },
+        { val: 'cours_math', label: '📐 ليكور رياضيات' },
+        { val: 'cours_sci', label: '🧬 ليكور علوم' },
+        { val: 'cours_phy', label: '⚛️ ليكور فيزياء' },
+        { val: 'cours_other', label: '📚 ليكور مادة أخرى' },
+        { val: 'task_math', label: '✅ رياضيات (المنصة)' },
+        { val: 'task_sci', label: '✅ علوم (المنصة)' },
+        { val: 'task_phy', label: '✅ فيزياء (المنصة)' },
+        { val: 'task_philo', label: '✅ فلسفة / أدب' },
+        { val: 'task_hist', label: '✅ اجتماعيات / شريعة' },
+        { val: 'task_custom', label: '🔥 مهامي المخصصة' }
+      ];
+
+      function getSlotClass(val) {
+        if (val === 'lycee') return 'slot-lycee';
+        if (val.startsWith('cours_')) return 'slot-cours';
+        if (val.startsWith('task_')) return 'slot-task';
+        return '';
+      }
+
+      function renderTable() {
+        const tbody = document.getElementById('sws-tbody');
+        let totalFreeHours = 0, totalStudyHours = 0;
+
+        tbody.innerHTML = DAYS.map((day, dIdx) => {
+          let dayFreeSlots = 0, cellsHtml = '';
+          for (let sIdx = 0; sIdx < SLOTS_COUNT; sIdx++) {
+            const val = scheduleData[dIdx][sIdx];
+            if (val === 'empty') dayFreeSlots++;
+            if (val.startsWith('task_')) totalStudyHours += 2;
+            const optsHtml = OPTIONS.map(o => `<option value="${o.val}" ${o.val === val ? 'selected' : ''}>${o.label}</option>`).join('');
+            cellsHtml += `<td><select class="sws-slot-select ${getSlotClass(val)}" onchange="swsUpdateCell(${dIdx}, ${sIdx}, this.value)">${optsHtml}</select></td>`;
+          }
+          const freeHrs = dayFreeSlots * 2;
+          totalFreeHours += freeHrs;
+          return `<tr><td class="sws-day-col">${day}</td>${cellsHtml}<td><span class="sws-free-badge">${freeHrs} سا</span></td></tr>`;
+        }).join('');
+
+        document.getElementById('sws-summary').innerHTML = `
+          <span>📊 الساعات الفارغة المتبقية: <strong>${totalFreeHours} سا</strong> | مهام المنصة الموزعة: <strong>${totalStudyHours} سا</strong></span>
+          <span>💾 الحفظ تلقائي</span>
+        `;
+      }
+
+      window.swsUpdateCell = function(dIdx, sIdx, val) {
+        scheduleData[dIdx][sIdx] = val;
+        localStorage.setItem('bac2027_weekly_grid', JSON.stringify(scheduleData));
+        renderTable();
+      };
+
+      window.swsAutoDistribute = function() {
+        const userTasks = JSON.parse(localStorage.getItem('bac2027_auto_tasks') || '[]').filter(t => !t.done);
+        const rotation = ['task_math', 'task_sci', 'task_phy', 'task_philo', 'task_hist'];
+        let idx = 0, changed = false;
+        for (let d = 0; d < DAYS.length; d++) {
+          for (let s = 0; s < SLOTS_COUNT; s++) {
+            if (scheduleData[d][s] === 'empty') {
+              changed = true;
+              scheduleData[d][s] = (userTasks.length > 0 && idx < userTasks.length) ? 'task_custom' : rotation[idx % rotation.length];
+              idx++;
+            }
+          }
+        }
+        if (!changed) { alert('لا توجد خانات فارغة للتوزيع!'); return; }
+        localStorage.setItem('bac2027_weekly_grid', JSON.stringify(scheduleData));
+        renderTable();
+      };
+
+      window.swsResetTable = function() {
+        if (!confirm('تفريغ جميع خانات الجدول؟')) return;
+        scheduleData = DAYS.map(() => Array(SLOTS_COUNT).fill('empty'));
+        localStorage.setItem('bac2027_weekly_grid', JSON.stringify(scheduleData));
+        renderTable();
+      };
+
+      renderTable();
+    })();
+  </script>
+</section> 
       <!-- HOME VIEW -->
       <section id="homeView" class="view">
         <div class="hero">
