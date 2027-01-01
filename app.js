@@ -1397,66 +1397,175 @@ const BAC_21_WEEKS = [  ["الأسبوع 1: استرجاع مكثف للفصل �
   }
   window.renderHomeMembersTable();
 })();
-// ================= بطاقة جدول توقيت معتز مع التنبيه للأعضاء =================
-(function addMoatazDailyTimetable() {
-  const homeView = document.getElementById("homeView");
-  if (!homeView || document.getElementById("moatazTimetableCard")) return;
+// ======= مركز الجدول الأسبوعي الشامل - BAC 2027 =======
+(function addUnifiedBacPlanner() {
+  const homeView = document.getElementById("homeView") || document.querySelector(".main");
+  if (!homeView || document.getElementById("unified-bac-planner")) return;
 
-  const card = document.createElement("div");
-  card.id = "moatazTimetableCard";
-  card.style.cssText = "margin-top: 20px; padding: 18px; border-radius: 16px; background: rgba(59,130,246,0.06); border: 1px solid rgba(59,130,246,0.25);";
-  card.innerHTML = `
-    <div style="margin-bottom: 14px; padding: 10px 14px; border-radius: 12px; background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.3); color: #fde68a; font-size: 13.5px; font-weight: bold; text-align: center;">
-      ⚠️ اسمحولي بصح هادي تاع معتز برك، كل واحد يدير تاعو 😅
-    </div>
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;">
-      <h3 style="margin:0; font-size:16px; color:#fff;">⏰ جدول توقيتي اليومي (الليسي + الليكور + 6 سا منصة)</h3>
-      <span style="font-size:11px; padding:3px 10px; border-radius:99px; background:rgba(59,130,246,0.2); color:#93c5fd;">معتز عمي</span>
-    </div>
-    <div style="overflow-x:auto;">
-      <table style="width:100%; border-collapse:collapse; text-align:right; font-size:12.5px; line-height:1.6;">
-        <thead>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.12); color:#93c5fd;">
-            <th style="padding:10px 8px;">الفترة</th>
-            <th style="padding:10px 8px;">أيام الليسي (الأحد – الخميس)</th>
-            <th style="padding:10px 8px;">يوم الجمعة (مع الليكور)</th>
-            <th style="padding:10px 8px;">يوم السبت (عطلة)</th>
-          </tr>
-        </thead>
-        <tbody style="color:#e2e8f0;">
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
-            <td style="padding:10px 8px; font-weight:bold; color:#38bdf8;">الصباح</td>
-            <td style="padding:10px 8px;"><b>06:00–07:00</b>: مادة ثانوية (1 سا)</td>
-            <td style="padding:10px 8px;"><b>08:00–09:30</b>: أساسية (1.5 سا)<br><b>09:30–10:30</b>: ثانوية (1 سا)</td>
-            <td style="padding:10px 8px;"><b>08:30–11:45</b>: أساسية (3 سا)<br><span style="color:#94a3b8;font-size:11px;">(تتخللها 15 د راحة)</span></td>
-          </tr>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.02);">
-            <td style="padding:10px 8px; font-weight:bold; color:#fbbf24;">الالتزامات</td>
-            <td style="padding:10px 8px;"><b>08:00–16:00</b>: الدراسة في الليسي</td>
-            <td style="padding:10px 8px;"><b>11:00–13:00</b>: ليكور رياضيات<br><b>14:00–16:00</b>: ليكور علوم وفيزياء</td>
-            <td style="padding:10px 8px; color:#4ade80;">متفرغ بالكامل للمنصة</td>
-          </tr>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
-            <td style="padding:10px 8px; font-weight:bold; color:#a78bfa;">الراحة</td>
-            <td style="padding:10px 8px;"><b>16:00–17:30</b>: غداء وقيلولة (1.5 سا)</td>
-            <td style="padding:10px 8px;"><b>13:00–14:00</b>: جمعة وغداء<br><b>16:00–17:30</b>: راحة (1.5 سا)</td>
-            <td style="padding:10px 8px;"><b>11:45–14:00</b>: غداء وراحة (2.25 سا)</td>
-          </tr>
-          <tr style="border-bottom:1px solid rgba(255,255,255,0.06); background:rgba(255,255,255,0.02);">
-            <td style="padding:10px 8px; font-weight:bold; color:#4ade80;">المساء</td>
-            <td style="padding:10px 8px;"><b>17:30–19:00</b>: أساسية (1.5 سا)<br><b>19:45–22:15</b>: أساسية (2.5 سا)<br><b>22:15–23:00</b>: ثانوية (1 سا)</td>
-            <td style="padding:10px 8px;"><b>17:30–19:00</b>: أساسية (1.5 سا)<br><b>20:00–21:00</b>: أساسية (1 سا)<br><b>21:00–22:00</b>: ثانوية (1 سا)</td>
-            <td style="padding:10px 8px;"><b>14:00–15:00</b>: أساسية (1 سا)<br><b>15:30–17:30</b>: ثانوية (2 سا)<br><b>17:30–23:00</b>: مساء حر للراحة</td>
-          </tr>
-          <tr>
-            <td style="padding:10px 8px; font-weight:bold; color:#f472b6;">النوم</td>
-            <td style="padding:10px 8px;"><b>23:00–05:30</b> (6.5 ساعات)</td>
-            <td style="padding:10px 8px;"><b>22:00–07:30</b> (9.5 ساعات)</td>
-            <td style="padding:10px 8px;"><b>23:00–05:30</b> (6.5 ساعات)</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  `;
-  homeView.appendChild(card);
-})();
+  const style = document.createElement("style");
+  style.textContent = [
+    "#unified-bac-planner{background:rgba(16,20,29,.96);border:1px solid rgba(99,102,241,.3);border-radius:24px;padding:22px;margin-top:22px;color:#f8fafc;box-shadow:0 20px 50px rgba(0,0,0,.55);direction:rtl}",
+    ".ubp-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.08)}",
+    ".ubp-title{margin:0;font-size:1.22rem;font-weight:800;color:#a5b4fc}",
+    ".ubp-tabs{display:flex;gap:8px;flex-wrap:wrap}",
+    ".ubp-tab-btn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#cbd5e1;padding:8px 14px;border-radius:12px;font-size:.82rem;font-weight:700;cursor:pointer}",
+    ".ubp-tab-btn.active{background:linear-gradient(135deg,#6366f1,#4f46e5);border-color:#818cf8;color:#fff}",
+    ".ubp-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px}",
+    ".ubp-action-btn{background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.4);color:#6ee7b7;padding:6px 12px;border-radius:10px;font-size:.78rem;font-weight:700;cursor:pointer}",
+    ".ubp-action-btn.danger{background:rgba(244,63,94,.15);border-color:rgba(244,63,94,.35);color:#fda4af}",
+    ".ubp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:14px}",
+    ".ubp-day-card{background:rgba(11,14,20,.94);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:15px;display:flex;flex-direction:column;gap:8px}",
+    ".ubp-day-card.today{border:1.5px solid #10b981;box-shadow:0 0 22px rgba(16,185,129,.16)}",
+    ".ubp-day-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.07);padding-bottom:7px}",
+    ".ubp-today-pill{background:#10b981;color:#052e16;font-size:.72rem;font-weight:800;padding:2px 9px;border-radius:99px}",
+    ".ubp-slot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;font-size:.81rem;cursor:pointer;border:1px solid transparent}",
+    ".ubp-slot.t-lycee{background:rgba(244,63,94,.13);border-color:rgba(244,63,94,.3);color:#fecdd3}",
+    ".ubp-slot.t-cours{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.35);color:#fde68a;font-weight:700}",
+    ".ubp-slot.t-gym{background:rgba(56,189,248,.13);border-color:rgba(56,189,248,.3);color:#bae6fd}",
+    ".ubp-slot.t-study{background:rgba(16,185,129,.14);border-color:rgba(16,185,129,.32);color:#a7f3d0;font-weight:600}",
+    ".ubp-slot.done{opacity:.45;text-decoration:line-through}",
+    ".ubp-yt{text-decoration:none;background:rgba(239,68,68,.22);color:#fca5a5;border:1px solid rgba(239,68,68,.4);padding:2px 6px;border-radius:6px;font-size:.69rem;margin-right:4px}",
+    ".ubp-table-wrap{overflow-x:auto;border-radius:14px;border:1px solid rgba(255,255,255,.08)}",
+    ".ubp-table{width:100%;border-collapse:collapse;min-width:750px;text-align:center}",
+    ".ubp-table th{background:rgba(99,102,241,.15);color:#c7d2fe;padding:10px 6px;font-size:.82rem}",
+    ".ubp-table td{padding:7px 5px;border:1px solid rgba(255,255,255,.06)}",
+    ".ubp-select{width:100%;background:#0f131c;color:#e2e8f0;border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 4px;font-size:.78rem}"
+  ].join("");
+  document.head.appendChild(style);
+
+  const container = document.createElement("section");
+  container.id = "unified-bac-planner";
+
+  const topDiv = document.createElement("div");
+  topDiv.className = "ubp-top";
+  topDiv.innerHTML = '<div><h2 class="ubp-title">📅 مركز الجدول الأسبوعي الشامل (<span id="ubp-week-txt">الأسبوع الحالي</span>)</h2><small style="color:#94a3b8">مربوط مباشرة بمهام المنصة، الليسي، الليكور، وحصص الجيم</small></div>';
+
+  const tabsDiv = document.createElement("div");
+  tabsDiv.className = "ubp-tabs";
+
+  const btnCustom = document.createElement("button");
+  btnCustom.type = "button";
+  btnCustom.className = "ubp-tab-btn active";
+  btnCustom.textContent = "⚡ برنامج معتز المخصص";
+
+  const btnFree = document.createElement("button");
+  btnFree.type = "button";
+  btnFree.className = "ubp-tab-btn";
+  btnFree.textContent = "✏️ جدول حر (لأي طالب)";
+
+  tabsDiv.appendChild(btnCustom);
+  tabsDiv.appendChild(btnFree);
+  topDiv.appendChild(tabsDiv);
+
+  const toolDiv = document.createElement("div");
+  toolDiv.className = "ubp-toolbar";
+  toolDiv.innerHTML = '<div style="font-size:.78rem;color:#94a3b8">🏫 ليسي | 📚 ليكور | 🏋️ جيم (1.5 سا) | 🔥 مهام المنصة (راحة 10-15 د)</div>';
+
+  const actionsDiv = document.createElement("div");
+  actionsDiv.style.cssText = "display:flex;gap:8px";
+
+  const btnPrimary = document.createElement("button");
+  btnPrimary.type = "button";
+  btnPrimary.className = "ubp-action-btn";
+  btnPrimary.textContent = "🔄 مزامنة مهام المنصة";
+
+  const btnReset = document.createElement("button");
+  btnReset.type = "button";
+  btnReset.className = "ubp-action-btn danger";
+  btnReset.textContent = "تصفير";
+
+  actionsDiv.appendChild(btnPrimary);
+  actionsDiv.appendChild(btnReset);
+  toolDiv.appendChild(actionsDiv);
+
+  const bodyDiv = document.createElement("div");
+  bodyDiv.id = "ubp-body";
+
+  container.appendChild(topDiv);
+  container.appendChild(toolDiv);
+  container.appendChild(bodyDiv);
+  homeView.appendChild(container);
+
+  let currentMode = localStorage.getItem("bac2027_planner_mode") || "custom";
+  const DAYS = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+
+  function getDayTasks(idx) {
+    if (typeof plan !== "undefined" && Array.isArray(plan) && plan[idx]) {
+      const d = plan[idx];
+      return {
+        main: (d.mainTasks && d.mainTasks[0]) || { id: "m_" + idx, title: "مادة أساسية (المنصة)", query: "بكالوريا الجزائر" },
+        sub: (d.subTasks && d.subTasks[0]) || { id: "s_" + idx, title: "مادة ثانوية (المنصة)", query: "بكالوريا الجزائر" },
+        week: d.week || 1
+      };
+    }
+    return {
+      main: { id: "m_" + idx, title: "مادة أساسية (المنصة)", query: "بكالوريا 2027" },
+      sub: { id: "s_" + idx, title: "مادة ثانوية (المنصة)", query: "بكالوريا 2027" },
+      week: 1
+    };
+  }
+
+  function isSlotDone(taskId, key) {
+    if (typeof state !== "undefined" && state.progress && taskId && (taskId in state.progress)) {
+      return !!state.progress[taskId];
+    }
+    const local = JSON.parse(localStorage.getItem("bac2027_unified_done") || "{}");
+    return !!local[key];
+  }
+
+  function toggleSlot(taskId, key) {
+    const val = !isSlotDone(taskId, key);
+    const local = JSON.parse(localStorage.getItem("bac2027_unified_done") || "{}");
+    local[key] = val;
+    localStorage.setItem("bac2027_unified_done", JSON.stringify(local));
+    if (typeof state !== "undefined" && state.progress && taskId) {
+      state.progress[taskId] = val;
+      if (typeof saveState === "function") saveState();
+      if (typeof renderAll === "function") renderAll();
+    }
+    renderUnified();
+  }
+
+  function renderCustomMode() {
+    bodyDiv.innerHTML = "";
+    const today = new Date().getDay();
+    const wInfo = getDayTasks(0);
+    const weekSpan = document.getElementById("ubp-week-txt");
+    if (weekSpan) weekSpan.textContent = "الأسبوع " + wInfo.week;
+
+    const myPlan = [
+      { idx: 0, name: "الأحد", slots: [
+        { time: "08:00 - 15:30", title: "🏫 الليسي", type: "lycee" },
+        { time: "16:00 - 17:30", title: "🏋️ الجيم (1.5 سا)", type: "gym" },
+        { time: "18:30 - 20:00", task: getDayTasks(0).main, lbl: "🔥 أساسية:", type: "study" },
+        { time: "20:15 - 21:45", task: getDayTasks(0).sub, lbl: "📚 ثانوية (راحة 15د):", type: "study" }
+      ]},
+      { idx: 1, name: "الإثنين", slots: [
+        { time: "08:00 - 17:30", title: "🏫 الليسي", type: "lycee" },
+        { time: "18:00 - 19:30", title: "🏋️ الجيم (1.5 سا)", type: "gym" },
+        { time: "20:15 - 21:30", task: getDayTasks(1).main, lbl: "🔥 أساسية:", type: "study" },
+        { time: "21:40 - 22:30", task: getDayTasks(1).sub, lbl: "📚 ثانوية (راحة 10د):", type: "study" }
+      ]},
+      { idx: 2, name: "الثلاثاء", slots: [
+        { time: "08:00 - 12:00", title: "🏫 الليسي", type: "lycee" },
+        { time: "13:30 - 15:30", task: getDayTasks(2).main, lbl: "🔥 أساسية:", type: "study" },
+        { time: "15:45 - 17:15", title: "🏋️ الجيم (1.5 سا)", type: "gym" },
+        { time: "18:30 - 20:00", title: "🧬 علوم طبيعية: مراجعة الليسي", type: "study" },
+        { time: "20:15 - 21:30", task: getDayTasks(2).sub, lbl: "📚 ثانوية (راحة 15د):", type: "study" }
+      ]},
+      { idx: 3, name: "الأربعاء", slots: [
+        { time: "08:00 - 17:30", title: "🏫 الليسي (راحة من الجيم)", type: "lycee" },
+        { time: "18:15 - 19:30", task: getDayTasks(3).sub, lbl: "📚 ثانوية:", type: "study" },
+        { time: "19:45 - 21:15", task: getDayTasks(3).main, lbl: "🔥 أساسية (راحة 15د):", type: "study" },
+        { time: "21:25 - 22:15", title: "🧠 فلسفة: ضبط مقالة (راحة 10د)", type: "study" }
+      ]},
+      { idx: 4, name: "الخميس", slots: [
+        { time: "08:00 - 15:30", title: "🏫 الليسي", type: "lycee" },
+        { time: "16:00 - 17:30", title: "🏋️ الجيم (1.5 سا)", type: "gym" },
+        { time: "18:30 - 20:00", task: getDayTasks(4).main, lbl: "🔥 أساسية:", type: "study" },
+        { time: "20:15 - 21:30", task: getDayTasks(4).sub, lbl: "📚 ثانوية (راحة 15د):", type: "study" }
+      ]},
+      { idx: 5, name: "الجمعة", slots: [
+        { time: "08:30 - 10:30", task: getDayTasks(5).main, lbl: "🔥 أساسية:", type: "study" },
+        { time: "10:45 - 12:15", task: getDayTasks(5).sub, lbl: "📚 ثانوية (راحة 15د):", type: "study" },
+        { time: "16:00 - 18:00", title: "🧬 ليكور علوم طبيعية", type: "cours" },
