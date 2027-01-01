@@ -996,6 +996,172 @@
       const displayEl = document.getElementById('lsh-display');
       const statusEl = document.getElementById('lsh-status');
       const circleEl = document.getElementById('lsh-ring-circle');
+<!-- نظام الإشعارات الشامل لجميع الموقع - BAC 2027 -->
+<div id="global-bac-reminder" dir="rtl" style="position: fixed; bottom: 18px; left: 18px; z-index: 9999; font-family: 'Cairo', system-ui, sans-serif;">
+  <button id="gbr-toggle-btn" onclick="gbrOpenModal()" style="background: linear-gradient(135deg, #6366f1, #10b981); color: #fff; border: none; padding: 11px 16px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; cursor: pointer; box-shadow: 0 10px 25px rgba(99, 102, 241, 0.45); display: flex; align-items: center; gap: 8px;">
+    <span>🔔 منبّه الدراسة</span>
+    <span id="gbr-badge" style="background: rgba(0,0,0,0.25); padding: 2px 8px; border-radius: 99px; font-size: 0.72rem;">مُفعّل</span>
+  </button>
 
+  <!-- نافذة ضبط مواعيد التذكير اليومية -->
+  <div id="gbr-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(6px); z-index: 10000; align-items: center; justify-content: center; padding: 16px;">
+    <div style="background: #12161f; border: 1px solid rgba(99, 102, 241, 0.35); border-radius: 20px; padding: 22px; max-width: 420px; width: 100%; color: #f8fafc; box-shadow: 0 25px 60px rgba(0,0,0,0.7);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h3 style="margin: 0; font-size: 1.15rem; color: #a5b4fc;">⏰ منبّه المراجعة الشامل (BAC 2027)</h3>
+        <button onclick="gbrCloseModal()" style="background: none; border: none; color: #94a3b8; font-size: 1.2rem; cursor: pointer;">✖</button>
+      </div>
+      <p style="font-size: 0.83rem; color: #94a3b8; margin-top: 0;">سيصلك إشعار على هاتفك أو حاسوبك يذكرك ببداية كل فترة دراسة، بالإضافة لتنبيهات الجدول الأسبوعي والمهام:</p>
+
+      <div style="display: flex; flex-direction: column; gap: 10px; margin: 16px 0;">
+        <label style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.04); padding: 10px 12px; border-radius: 10px;">
+          <span>🌅 الفترة الصباحية (فجر / عطلة)</span>
+          <input type="time" id="gbr-time-morning" value="08:00" style="background: #0b0e14; color: #fff; border: 1px solid #334155; border-radius: 6px; padding: 4px 8px;">
+        </label>
+        <label style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.04); padding: 10px 12px; border-radius: 10px;">
+          <span>🌇 الفترة المسائية (بعد الليسي)</span>
+          <input type="time" id="gbr-time-evening" value="18:30" style="background: #0b0e14; color: #fff; border: 1px solid #334155; border-radius: 6px; padding: 4px 8px;">
+        </label>
+        <label style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.04); padding: 10px 12px; border-radius: 10px;">
+          <span>🌙 المراجعة الليلية</span>
+          <input type="time" id="gbr-time-night" value="20:30" style="background: #0b0e14; color: #fff; border: 1px solid #334155; border-radius: 6px; padding: 4px 8px;">
+        </label>
+      </div>
+
+      <div style="display: flex; gap: 8px;">
+        <button onclick="gbrSaveAndActivate()" style="flex: 1; background: linear-gradient(135deg, #6366f1, #10b981); color: #fff; border: none; padding: 11px; border-radius: 12px; font-weight: 700; cursor: pointer;">✅ حفظ وتفعيل الإشعارات</button>
+        <button onclick="gbrTestNotification()" style="background: rgba(255,255,255,0.08); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.15); padding: 11px 14px; border-radius: 12px; font-weight: 700; cursor: pointer;">تجربة 🔔</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    let swRegistration = null;
+
+    // تسجيل Service Worker ليعمل في الخلفية على GitHub Pages
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').then(reg => {
+        swRegistration = reg;
+      }).catch(() => {});
+    }
+
+    const savedTimes = JSON.parse(localStorage.getItem('bac2027_global_alarms') || '{"morning":"08:00","evening":"18:30","night":"20:30"}');
+    document.getElementById('gbr-time-morning').value = savedTimes.morning;
+    document.getElementById('gbr-time-evening').value = savedTimes.evening;
+    document.getElementById('gbr-time-night').value = savedTimes.night;
+
+    window.gbrOpenModal = () => { document.getElementById('gbr-modal').style.display = 'flex'; };
+    window.gbrCloseModal = () => { document.getElementById('gbr-modal').style.display = 'none'; };
+
+    function triggerGlobalAlert(title, message) {
+      // صوت تنبيه
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.35);
+        gain.gain.setValueAtTime(0.25, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 1);
+      } catch (e) {}
+
+      // إشعار النظام عبر Service Worker أو Notification API
+      if ('Notification' in window && Notification.permission === 'granted') {
+        if (swRegistration && swRegistration.showNotification) {
+          swRegistration.showNotification(title, {
+            body: message,
+            vibrate:,
+            tag: 'bac2027-study-reminder'
+          });
+        } else {
+          new Notification(title, { body: message });
+        }
+      }
+    }
+
+    window.gbrSaveAndActivate = function() {
+      const times = {
+        morning: document.getElementById('gbr-time-morning').value,
+        evening: document.getElementById('gbr-time-evening').value,
+        night: document.getElementById('gbr-time-night').value
+      };
+      localStorage.setItem('bac2027_global_alarms', JSON.stringify(times));
+
+      if ('Notification' in window) {
+        Notification.requestPermission().then(perm => {
+          document.getElementById('gbr-badge').textContent = perm === 'granted' ? 'مُفعّل' : 'صوتي فقط';
+          gbrCloseModal();
+          if (perm === 'granted') {
+            triggerGlobalAlert('🎓 تم تفعيل منبّه BAC 2027!', 'سيصلك إشعار فور حلول مواعيد المراجعة والجدول الأسبوعي.');
+          }
+        });
+      } else {
+        gbrCloseModal();
+      }
+    };
+
+    window.gbrTestNotification = function() {
+      if ('Notification' in window && Notification.permission !== 'granted') {
+        Notification.requestPermission().then(() => {
+          triggerGlobalAlert('📚 حان وقت المراجعة يا بطل!', 'هذا مثال لإشعار التذكير بالدراسة في منصة BAC 2027.');
+        });
+      } else {
+        triggerGlobalAlert('📚 حان وقت المراجعة يا بطل!', 'هذا مثال لإشعار التذكير بالدراسة في منصة BAC 2027.');
+      }
+    };
+
+    // فحص شامل كل 20 ثانية: يربط بين المنبه العام + الجدول الأسبوعي
+    let lastNotifiedMinute = '';
+    setInterval(() => {
+      const now = new Date();
+      const hm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      if (hm === lastNotifiedMinute) return;
+
+      const alarms = JSON.parse(localStorage.getItem('bac2027_global_alarms') || '{"morning":"08:00","evening":"18:30","night":"20:30"}');
+      const slotMap = {
+        '08:00': { idx: 0, label: 'الفترة الصباحية 1' },
+        '10:00': { idx: 1, label: 'الفترة الصباحية 2' },
+        '13:30': { idx: 2, label: 'الفترة المسائية 1' },
+        '15:30': { idx: 3, label: 'الفترة المسائية 2' },
+        '18:30': { idx: 4, label: 'فترة الليل 1' },
+        '20:30': { idx: 5, label: 'فترة الليل 2' }
+      };
+
+      // 1. فحص مواعيد المنبه العام
+      if (hm === alarms.morning || hm === alarms.evening || hm === alarms.night) {
+        lastNotifiedMinute = hm;
+        triggerGlobalAlert('⏰ حان وقت الدراسة والمراجعة!', `الساعة الآن ${hm} — افتح خطتك في منصة BAC 2027 وابدأ جلستك.`);
+        return;
+      }
+
+      // 2. فحص الجدول الأسبوعي تلقائياً (الأحد = 0 ... السبت = 6)
+      if (slotMap[hm]) {
+        const grid = JSON.parse(localStorage.getItem('bac2027_weekly_grid') || 'null');
+        if (grid) {
+          const dayIdx = now.getDay(); // 0 الأحد .. 6 السبت
+          const slotVal = grid[dayIdx] ? grid[dayIdx][slotMap[hm].idx] : 'empty';
+          const names = {
+            'task_math': 'مراجعة الرياضيات',
+            'task_sci': 'مراجعة العلوم الطبيعية',
+            'task_phy': 'مراجعة الفيزياء',
+            'task_philo': 'مراجعة الفلسفة / الأدب',
+            'task_hist': 'مراجعة الاجتماعيات / الشريعة',
+            'task_custom': 'إنجاز مهامك المخصصة'
+          };
+          if (names[slotVal]) {
+            lastNotifiedMinute = hm;
+            triggerGlobalAlert(`📅 موعد جدولك: ${names[slotVal]}`, `حان الآن وقت "${names[slotVal]}" (${slotMap[hm].label}). انطلق!`);
+          }
+        }
+      }
+    }, 20000);
+  })();
+</script> 
 </body>
 </html>
