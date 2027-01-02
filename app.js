@@ -1752,3 +1752,180 @@ const BAC_21_WEEKS = [  ["الأسبوع 1: استرجاع مكثف للفصل �
 
   renderUnified();
 })();
+// ================= صفحة خاصة لمراقبة الأعضاء وعدد الدقائق (سري لمعتز عمي فقط - بدون أيقونات) =================
+(function initPrivateAdminPage() {
+  if (!window.fbDB) return;
+
+  function getCleanKey(name) {
+    return String(name || "زائر").replace(/[.#$\[\]\/]/g, "_").trim();
+  }
+
+  function isMoatazOnly() {
+    const rawName = (typeof state !== "undefined" && state.activeMember) ? state.activeMember.trim() : "";
+    return rawName === "معتز عمي";
+  }
+
+  let activeKey = null;
+  let lastTick = Date.now();
+
+  // تسجيل الحضور والدقائق في الخلفية لجميع الأعضاء
+  function pingPresence(isLeaving) {
+    const rawName = (typeof state !== "undefined" && state.activeMember) ? state.activeMember.trim() : "";
+    if (!rawName || rawName === "أنا") return;
+
+    const key = getCleanKey(rawName);
+    const ref = window.fbDB.ref("bac2027/presence/" + key);
+    const now = Date.now();
+    const elapsedSec = isLeaving ? 0 : Math.min(Math.floor((now - lastTick) / 1000), 120);
+    lastTick = now;
+
+    if (activeKey !== key) {
+      activeKey = key;
+      ref.onDisconnect().update({ online: false, lastSeen: now });
+    }
+
+    ref.once("value", (snap) => {
+      const prev = snap.val() || {};
+      ref.update({
+        name: rawName,
+        online: !isLeaving,
+        lastSeen: now,
+        totalSeconds: (prev.totalSeconds || 0) + (elapsedSec > 0 ? elapsedSec : 0)
+      });
+    });
+  }
+
+  pingPresence(false);
+  setInterval(() => pingPresence(false), 30000);
+  window.addEventListener("beforeunload", () => pingPresence(true));
+
+  // إنشاء الصفحة الخاصة وزر القائمة لمعتز عمي فقط
+  function setupPrivatePage() {
+    const navBtn = document.getElementById("privateAdminNavBtn");
+    const adminSection = document.getElementById("privateAdminView");
+
+    if (!isMoatazOnly()) {
+      if (navBtn) navBtn.remove();
+      if (adminSection) adminSection.remove();
+      return false;
+    }
+
+    // 1. إضافة زر الصفحة في القائمة الجانبية (بدون أيقونات)
+    if (!navBtn) {
+      const refNav = document.querySelector("#sidebar button, #sidebar a, .sidebar button, .nav-btn");
+      if (refNav && refNav.parentNode) {
+        const btn = document.createElement("button");
+        btn.id = "privateAdminNavBtn";
+        btn.type = "button";
+        btn.className = refNav.className;
+        btn.classList.remove("active");
+        btn.textContent = "مراقبة الأعضاء";
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".view").forEach(v => v.classList.add("hidden"));
+          document.querySelectorAll("#sidebar .active, .sidebar .active").forEach(el => el.classList.remove("active"));
+          btn.classList.add("active");
+          const sec = document.getElementById("privateAdminView");
+          if (sec) sec.classList.remove("hidden");
+        });
+        refNav.parentNode.appendChild(btn);
+      }
+    }
+
+    // 2. إنشاء قسم الصفحة المستقلة (بدون أيقونات)
+    if (!adminSection) {
+      const mainContainer = document.querySelector("main.main, main, #plannerView")?.parentNode;
+      if (mainContainer) {
+        const sec = document.createElement("section");
+        sec.id = "privateAdminView";
+        sec.className = "view hidden";
+        sec.style.cssText = "padding: 20px;";
+        sec.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h2 style="margin:0 0 4px 0; font-size:20px; color:#fff;">سجل الحضور المباشر ومدة الدراسة</h2>
+              <p style="margin:0; font-size:13px; color:#94a3b8;">صفحة خاصة بحساب معتز عمي فقط</p>
+            </div>
+            <span id="onlineCountBadge" style="font-size:12px; padding:6px 14px; border-radius:99px; background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.3); color:#6ee7b7;">جاري التحميل...</span>
+          </div>
+          <div style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:16px; overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; text-align:right; font-size:13.5px;">
+              <thead>
+                <tr style="border-bottom:1px solid rgba(255,255,255,0.12); color:#94a3b8;">
+                  <th style="padding:12px 10px;">اسم العضو</th>
+                  <th style="padding:12px 10px;">الحالة الحالية</th>
+                  <th style="padding:12px 10px;">مدة البقاء في المنصة</th>
+                  <th style="padding:12px 10px;">آخر ظهور</th>
+                </tr>
+              </thead>
+              <tbody id="adminPresenceBody"></tbody>
+            </table>
+          </div>
+        `;
+        mainContainer.appendChild(sec);
+      }
+    }
+
+    return true;
+  }
+
+  // إخفاء الصفحة الخاصة عند الضغط على أي زر قائمة آخر
+  document.addEventListener("click", (e) => {
+    const clickedBtn = e.target.closest("button, a");
+    if (clickedBtn && clickedBtn.id !== "privateAdminNavBtn" && (clickedBtn.closest("#sidebar") || clickedBtn.closest(".sidebar"))) {
+      const sec = document.getElementById("privateAdminView");
+      const navBtn = document.getElementById("privateAdminNavBtn");
+      if (sec) sec.classList.add("hidden");
+      if (navBtn) navBtn.classList.remove("active");
+    }
+  });
+
+  // تحديث بيانات الجدول مباشرة من Firebase
+  window.fbDB.ref("bac2027/presence").on("value", (snapshot) => {
+    if (!setupPrivatePage()) return;
+    const tbody = document.getElementById("adminPresenceBody");
+    const badge = document.getElementById("onlineCountBadge");
+    if (!tbody) return;
+
+    const raw = snapshot.val() || {};
+    const now = Date.now();
+    const users = Object.values(raw).map(u => {
+      const isOnline = !!(u.online && u.lastSeen && (now - u.lastSeen < 120000));
+      const mins = Math.floor((u.totalSeconds || 0) / 60);
+      return { ...u, isOnline, mins };
+    }).sort((a, b) => (b.isOnline - a.isOnline) || (b.mins - a.mins));
+
+    const onlineCount = users.filter(u => u.isOnline).length;
+    if (badge) badge.textContent = `متصل الآن: ${onlineCount} من ${users.length}`;
+
+    tbody.innerHTML = users.map(u => {
+      const statusHtml = u.isOnline
+        ? `<span style="color:#4ade80; font-weight:bold;">متصل الآن</span>`
+        : `<span style="color:#94a3b8;">غير متصل</span>`;
+      const timeText = u.mins >= 60
+        ? `${Math.floor(u.mins / 60)} ساعة و ${u.mins % 60} دقيقة`
+        : `${u.mins} دقيقة`;
+      const lastDate = u.lastSeen ? new Date(u.lastSeen).toLocaleTimeString("ar-DZ", { hour: "2-digit", minute: "2-digit" }) : "—";
+
+      return `
+        <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+          <td style="padding:12px 10px; color:#fff; font-weight:bold;">${u.name}</td>
+          <td style="padding:12px 10px;">${statusHtml}</td>
+          <td style="padding:12px 10px; color:#38bdf8; font-weight:bold;">${timeText}</td>
+          <td style="padding:12px 10px; color:#cbd5e1;">${u.isOnline ? "نشط حالياً" : lastDate}</td>
+        </tr>
+      `;
+    }).join("");
+  });
+
+  if (typeof renderMemberSelect === "function") {
+    const prevSel = renderMemberSelect;
+    renderMemberSelect = function () {
+      prevSel();
+      pingPresence(false);
+      setupPrivatePage();
+    };
+  }
+
+  setInterval(setupPrivatePage, 2000);
+  setupPrivatePage();
+})();
